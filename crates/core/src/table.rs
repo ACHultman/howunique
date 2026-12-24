@@ -321,6 +321,43 @@ impl Column {
         }
     }
 
+    /// The text of row `i`, if the column still holds it. `None` for a
+    /// missing value and for fingerprinted text.
+    pub fn render(&self, i: usize) -> Option<String> {
+        match &self.data {
+            ColData::Dict { codes, dict } => {
+                let c = codes.get(i);
+                (c != NULL_CODE).then(|| String::from_utf8_lossy(dict.get(c)).into_owned())
+            }
+            ColData::Wide { kind, vals } => {
+                let s = vals[i];
+                if s == NULL_WIDE {
+                    return None;
+                }
+                match kind {
+                    WideKind::Hash => None,
+                    WideKind::Int => Some(unbias(s).to_string()),
+                    WideKind::Float => Some(f64::from_bits(s).to_string()),
+                    WideKind::Date => {
+                        let (y, m, d) = infer::civil_from_days(unbias(s));
+                        Some(format!("{y:04}-{m:02}-{d:02}"))
+                    }
+                    WideKind::DateTime => {
+                        let ms = unbias(s);
+                        let (y, m, d) = infer::civil_from_days(ms.div_euclid(86_400_000));
+                        let r = ms.rem_euclid(86_400_000);
+                        Some(format!(
+                            "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}",
+                            r / 3_600_000,
+                            r % 3_600_000 / 60_000,
+                            r % 60_000 / 1000
+                        ))
+                    }
+                }
+            }
+        }
+    }
+
     /// A dictionary column from already-encoded parts.
     pub fn from_dict(name: String, codes: Vec<u32>, dict: Dictionary) -> Column {
         let max = dict.len().saturating_sub(1) as u32;
@@ -346,7 +383,39 @@ pub struct Table {
     pub ragged_rows: u64,
 }
 
+/// Make a column name safe to show to a reader who should not see data:
+/// control characters removed, length capped.
+pub fn sanitise_name(name: &str) -> String {
+    let cleaned: String = name
+        .chars()
+        .filter(|c| !c.is_control())
+        .take(64)
+        .collect();
+    cleaned.trim().to_string()
+}
+
 impl Table {
+    /// Rename columns for output to a party that must not see cell values.
+    /// Names are cleaned with [`sanitise_name`]; a name for which `suspect`
+    /// returns true (it looks like a data value, so the file probably has no
+    /// header row) is replaced by its position. Returns how many were replaced.
+    pub fn redact_names(&mut self, suspect: impl Fn(&str) -> bool) -> usize {
+        let mut replaced = 0;
+        let mut seen = std::collections::HashSet::new();
+        for (i, col) in self.columns.iter_mut().enumerate() {
+            let mut name = sanitise_name(&col.name);
+            if name.is_empty() || suspect(&name) {
+                name = format!("column_{}", i + 1);
+                replaced += 1;
+            }
+            while !seen.insert(name.clone()) {
+                name = format!("{name}_{}", i + 1);
+            }
+            col.name = name;
+        }
+        replaced
+    }
+
     pub fn column_index(&self, name: &str) -> Option<usize> {
         self.columns.iter().position(|c| c.name == name).or_else(|| {
             let lower = name.to_ascii_lowercase();
@@ -396,7 +465,22 @@ struct ColBuilder {
     nulls: u64,
     invalid: u64,
     sample: Option<Dictionary>,
-    fingerprint: ahash::RandomState,
+}
+
+/// One keyed hasher for the whole process, so that fingerprints of the same
+/// text agree across columns and across files (needed for linkage). The key is
+/// random per run: fingerprints mean nothing outside the process.
+static FINGERPRINT: std::sync::LazyLock<ahash::RandomState> =
+    std::sync::LazyLock::new(ahash::RandomState::new);
+
+/// Keyed 64-bit fingerprint of a byte string, never equal to [`NULL_WIDE`].
+pub fn fingerprint(value: &[u8]) -> u64 {
+    let h = FINGERPRINT.hash_one(value);
+    if h == NULL_WIDE {
+        0
+    } else {
+        h
+    }
 }
 
 #[inline]
@@ -432,17 +516,9 @@ pub fn unbias(s: u64) -> i64 {
 }
 
 /// Encode a typed value for wide storage. `None` when it does not parse.
-pub fn wide_encode(kind: WideKind, value: &[u8], fp: &ahash::RandomState) -> Option<u64> {
+pub fn wide_encode(kind: WideKind, value: &[u8]) -> Option<u64> {
     let v = match kind {
-        WideKind::Hash => {
-            let h = fp.hash_one(value);
-            // Keep the missing sentinel free.
-            if h == NULL_WIDE {
-                0
-            } else {
-                h
-            }
-        }
+        WideKind::Hash => fingerprint(value),
         WideKind::Int => bias(infer::parse_int(value)?),
         WideKind::Float => {
             let f = infer::parse_float(value)?;
@@ -466,7 +542,6 @@ impl ColBuilder {
             nulls: 0,
             invalid: 0,
             sample: None,
-            fingerprint: ahash::RandomState::new(),
         }
     }
 
@@ -513,7 +588,7 @@ impl ColBuilder {
 
     fn push_wide(&mut self, v: &[u8]) {
         if let ColData::Wide { kind, vals } = &mut self.data {
-            if let Some(x) = wide_encode(*kind, v, &self.fingerprint) {
+            if let Some(x) = wide_encode(*kind, v) {
                 vals.push(x);
             } else {
                 self.invalid += 1;
@@ -545,7 +620,7 @@ impl ColBuilder {
                 if c == NULL_CODE {
                     NULL_WIDE
                 } else {
-                    wide_encode(kind, dict.get(c), &self.fingerprint).unwrap_or(NULL_WIDE)
+                    wide_encode(kind, dict.get(c)).unwrap_or(NULL_WIDE)
                 }
             })
             .collect();
@@ -659,6 +734,38 @@ impl TableBuilder {
         self.rows += batch.len();
     }
 
+    /// Push `rows` rows column by column. `fill(column, sink)` must call
+    /// `sink` exactly `rows` times, once per cell in row order. Columns are
+    /// filled in parallel when the `parallel` feature is on.
+    pub fn push_column_batch<F>(&mut self, rows: usize, fill: F)
+    where
+        F: Fn(usize, &mut dyn FnMut(&[u8])) + Sync,
+    {
+        let opts = &self.opts;
+        let work = |(j, col): (usize, &mut ColBuilder)| {
+            let mut pushed = 0usize;
+            fill(j, &mut |cell: &[u8]| {
+                if pushed < rows {
+                    col.push(cell, opts);
+                    pushed += 1;
+                }
+            });
+            // Keep columns the same length even if the caller under-fills.
+            while pushed < rows {
+                col.push(b"", opts);
+                pushed += 1;
+            }
+        };
+        #[cfg(feature = "parallel")]
+        {
+            use rayon::prelude::*;
+            self.cols.par_iter_mut().enumerate().for_each(work);
+        }
+        #[cfg(not(feature = "parallel"))]
+        self.cols.iter_mut().enumerate().for_each(work);
+        self.rows += rows;
+    }
+
     pub fn finish(self) -> Table {
         Table {
             columns: self.cols.into_iter().map(ColBuilder::finish).collect(),
@@ -747,6 +854,30 @@ mod tests {
                 assert_eq!(col.symbol(i) == col.symbol(j), i % 41 == j % 41);
             }
         }
+    }
+
+    #[test]
+    fn column_batches_and_redaction() {
+        let mut b = TableBuilder::new(&["a", "b"], BuildOptions::default());
+        b.push_column_batch(3, |j, sink| {
+            for i in 0..3 {
+                sink(format!("{j}-{i}").as_bytes());
+            }
+        });
+        // Under-filling pads with missing values.
+        b.push_column_batch(2, |_, sink| sink(b"x"));
+        let mut t = b.finish();
+        assert_eq!(t.rows, 5);
+        assert_eq!(t.columns[1].render(2).unwrap(), "1-2");
+        assert_eq!(t.columns[0].render(3).unwrap(), "x");
+        assert!(t.columns[0].render(4).is_none());
+        t.columns[0].name = "evil\u{7}\nname".replace("\\u{7}", "\u{7}");
+        t.columns[1].name = "42".into();
+        let n = t.redact_names(|s| s.parse::<f64>().is_ok());
+        assert_eq!(n, 1);
+        assert_eq!(t.columns[1].name, "column_2");
+        assert!(!t.columns[0].name.chars().any(char::is_control));
+        assert_eq!(sanitise_name(&"x".repeat(200)).len(), 64);
     }
 
     #[test]

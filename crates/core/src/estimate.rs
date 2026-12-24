@@ -63,6 +63,8 @@ pub struct PopulationEstimate {
     pub zayatz_population_uniques: Option<f64>,
     /// Skinner-Elliot: P(a unique match of a sample-unique record is correct).
     pub skinner_elliot_theta: Option<f64>,
+    /// Standard error of that estimate (Skinner and Elliot's linearisation).
+    pub skinner_elliot_se: Option<f64>,
     pub model: Model,
     /// Estimated number of population uniques under the chosen model.
     pub population_uniques: f64,
@@ -296,6 +298,20 @@ pub fn skinner_elliot(fof: &[(u32, u64)], pi: f64) -> Option<f64> {
     (denom > 0.0).then(|| pi * n1 / denom)
 }
 
+/// Variance estimator for [`skinner_elliot`]:
+/// `theta^2 * 2(1-pi) [3(1-pi) n3 + (2-pi) n2] / [pi n1 + 2(1-pi) n2]^2`.
+pub fn skinner_elliot_variance(fof: &[(u32, u64)], pi: f64) -> Option<f64> {
+    let c = |size: u32| {
+        fof.iter()
+            .find(|&&(j, _)| j == size)
+            .map_or(0.0, |&(_, c)| c as f64)
+    };
+    let (n1, n2, n3) = (c(1), c(2), c(3));
+    let theta = skinner_elliot(fof, pi)?;
+    let denom = pi * n1 + 2.0 * (1.0 - pi) * n2;
+    Some(theta * theta * 2.0 * (1.0 - pi) * (3.0 * (1.0 - pi) * n3 + (2.0 - pi) * n2) / (denom * denom))
+}
+
 /// Estimate population uniqueness for a sample with the given class sizes,
 /// drawn with sampling fraction `pi` (0 < pi <= 1).
 pub fn estimate(stats: &ClassStats, pi: f64) -> PopulationEstimate {
@@ -312,6 +328,7 @@ pub fn estimate(stats: &ClassStats, pi: f64) -> PopulationEstimate {
         pitman: None,
         zayatz_population_uniques: None,
         skinner_elliot_theta: None,
+        skinner_elliot_se: None,
         model: Model::Census,
         population_uniques: c1 as f64,
         population_unique_share: stats.unique_share(),
@@ -321,6 +338,7 @@ pub fn estimate(stats: &ClassStats, pi: f64) -> PopulationEstimate {
         return out;
     }
     out.skinner_elliot_theta = skinner_elliot(&stats.fof, pi);
+    out.skinner_elliot_se = skinner_elliot_variance(&stats.fof, pi).map(f64::sqrt);
     if c1 == 0 {
         out.model = Model::Zayatz;
         out.zayatz_population_uniques = Some(0.0);

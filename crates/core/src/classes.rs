@@ -133,8 +133,9 @@ fn fmix(mut z: u64) -> u64 {
     z ^ (z >> 33)
 }
 
+/// Mix one more symbol into a running 64-bit key.
 #[inline]
-fn combine(h: u64, x: u64) -> u64 {
+pub fn combine(h: u64, x: u64) -> u64 {
     fmix(h.rotate_left(23) ^ fmix(x.wrapping_add(0x9e37_79b9_7f4a_7c15)))
 }
 
