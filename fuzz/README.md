@@ -67,8 +67,15 @@ its first 120 seconds (6,185,765 executions), always for the same reason:
 returns the same value as `2024-03-02T00:00:00`. The code allows leap seconds
 on purpose, so I relaxed the assertion to allow one extra second, kept the
 input as the seed `seeds/infer_parsers/leap_second`, and ran the target
-again. The table shows that second run. Note that `:60` is accepted in any
-minute, not only at 23:59.
+again. The table shows that second run. At that point `:60` was accepted in
+any minute, not only at 23:59. That has since been fixed: a seconds field of
+60 is accepted only at 23:59.
 
 Two minutes per target is a smoke test, not assurance. Coverage was still
 rising slowly on `csv_reader` and `generalise` when the runs ended.
+
+After that fix and a fix to free-text detection, I ran all five targets again
+for 60 seconds each, one at a time, on the same machine and toolchain:
+csv_reader 52,137 executions, infer_parsers 4,677,937, rational 6,474,206,
+counts_table 307,891, generalise 17,382. No crashes, timeouts or
+out-of-memory errors.
