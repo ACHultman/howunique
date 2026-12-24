@@ -1,0 +1,9 @@
+/target
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts
+node_modules
+/web/test-results
+/web/playwright-report
+*.ledger.json
+.DS_Store
