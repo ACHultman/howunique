@@ -136,6 +136,23 @@ pub fn render_text(r: &Report) -> String {
             "  About {} of this file's unique rows are unique in the population too.",
             pct(p.share_of_sample_uniques_population_unique)
         );
+        if let (Some(f), Some(z)) = (&p.pitman, p.zayatz_population_uniques) {
+            let (a, b) = (
+                f.population_uniques / p.population_size,
+                z / p.population_size,
+            );
+            let _ = writeln!(
+                o,
+                "  The two estimators: Pitman {}, Zayatz {}.{}",
+                pct(a),
+                pct(b),
+                if a.max(b) > 1.5 * a.min(b) && (a - b).abs() > 0.01 {
+                    " They disagree: read this as a range, not a number."
+                } else {
+                    ""
+                }
+            );
+        }
         if let Some(t) = p.skinner_elliot_theta {
             let _ = writeln!(
                 o,
@@ -206,7 +223,7 @@ pub fn render_text(r: &Report) -> String {
         }
         let _ = writeln!(
             o,
-            "\nMOST IDENTIFYING AT EACH SIZE (supersets of the sets above left out)"
+            "\nMOST IDENTIFYING SETS COUNTED, BY SIZE (supersets of the sets above are skipped)"
         );
         for (i, level) in s.top_by_size.iter().enumerate() {
             if let Some(c) = level.first() {
@@ -346,6 +363,13 @@ pub fn render_text(r: &Report) -> String {
 /// The terminal report for `fix`.
 pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
     let mut o = String::new();
+    let w = r
+        .single_changes
+        .iter()
+        .map(|c| c.column.chars().count())
+        .max()
+        .unwrap_or(6)
+        .clamp(6, 32);
     let _ = writeln!(
         o,
         "Target: every group of at least {} rows on {} (suppressing at most {} of rows)\n",
@@ -382,7 +406,7 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
                 let _ = writeln!(o, "  Nothing to change: the target is already met.");
             }
             for c in &p.changes {
-                let _ = writeln!(o, "  {:<22} {:<44} loss {:.3}", c.column, c.change, c.ncp);
+                let _ = writeln!(o, "  {:<w$} {:<52} loss {:.3}", c.column, c.change, c.ncp);
             }
             if p.suppressed_rows > 0 {
                 let _ = writeln!(
@@ -413,7 +437,7 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
     let _ = writeln!(o, "\nEACH CHANGE ON ITS OWN (measured)");
     let _ = writeln!(
         o,
-        "  {:<22} {:<44} {:>6} {:>4} {:>9} {:>9}",
+        "  {:<w$} {:<52} {:>6} {:>4} {:>9} {:>9}",
         "column",
         "change",
         "loss",
@@ -424,7 +448,7 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
     for s in r.single_changes.iter().take(25) {
         let _ = writeln!(
             o,
-            "  {:<22} {:<44} {:>6.3} {:>4} {:>9} {:>9}",
+            "  {:<w$} {:<52} {:>6.3} {:>4} {:>9} {:>9}",
             s.column,
             s.change,
             s.ncp,
@@ -518,7 +542,7 @@ pub fn render_cells_text(r: &CellsReport, diff: Option<&DifferencingReport>) -> 
     );
     let _ = writeln!(
         o,
-        "  {} cells are suppressed, {} are zero.",
+        "  Suppressed cells: {}. Zero cells: {}.",
         thousands(r.suppressed_cells),
         thousands(r.zero_cells)
     );
@@ -784,7 +808,7 @@ pub fn render_html(r: &Report) -> String {
             }
             o.push_str("</table>\n");
         }
-        o.push_str("<h2>Most identifying at each size, supersets of the sets above left out</h2>\n<table><tr><th class=\"n\">Size</th><th>Columns</th><th class=\"n\">Unique</th><th class=\"n\">In groups &lt;5</th></tr>\n");
+        o.push_str("<h2>Most identifying sets counted, by size (supersets of the sets above are skipped)</h2>\n<table><tr><th class=\"n\">Size</th><th>Columns</th><th class=\"n\">Unique</th><th class=\"n\">In groups &lt;5</th></tr>\n");
         for (i, level) in s.top_by_size.iter().enumerate() {
             if let Some(c) = level.first() {
                 let _ = writeln!(

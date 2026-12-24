@@ -240,8 +240,8 @@ struct FixArgs {
     /// Largest share of rows that may be suppressed
     #[arg(long, default_value_t = 0.02, value_name = "SHARE")]
     max_suppression: f64,
-    /// Cap on lattice nodes grouped
-    #[arg(long, default_value_t = 400, value_name = "N")]
+    /// Cap on lattice nodes grouped. Each one is a pass over the table
+    #[arg(long, default_value_t = 5000, value_name = "N")]
     max_evals: usize,
     /// Write the transformed file here as CSV
     #[arg(long, value_name = "PATH")]
@@ -793,7 +793,7 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
             .map_err(|e| e.to_string())?;
         save_ledger(path, &ledger)?;
         ledger_line = format!(
-            "Ledger {}: spent epsilon {} of {} over {} release(s), delta {:.3e}; {} remains.\n",
+            "Ledger {}: spent epsilon {} of {} over {} release(s), total delta {:e}; epsilon {} remains.\n",
             path.display(),
             ledger.spent().map_err(|e| e.to_string())?,
             ledger.budget_epsilon,
@@ -842,8 +842,8 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
     );
     let _ = writeln!(
         e,
-        "Noise: discrete Laplace, scale {}/{} (sensitivity {} over epsilon {}), standard deviation {:.2}; 95% of counts are within +/-{} of the truth.",
-        released.sensitivity, released.epsilon, released.sensitivity, released.epsilon, released.noise_std_dev, released.noise_95
+        "Noise: discrete Laplace with scale {} (sensitivity {} divided by epsilon {}), standard deviation {:.2}; 95% of counts are within +/-{} of the truth.",
+        released.sensitivity as f64 / epsilon.as_f64(), released.sensitivity, released.epsilon, released.noise_std_dev, released.noise_95
     );
     if let Some(t) = released.threshold {
         let _ = writeln!(

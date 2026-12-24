@@ -262,7 +262,7 @@ mod tests {
                 match i {
                     None => header = Some(rec.len()),
                     Some(i) => {
-                        rows.push((i, String::from_utf8_lossy(rec.get(0).unwrap()).into_owned()))
+                        rows.push((i, String::from_utf8_lossy(rec.get(0).unwrap()).into_owned()));
                     }
                 }
                 Ok(())

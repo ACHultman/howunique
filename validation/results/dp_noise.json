@@ -1,0 +1,89 @@
+{
+ "cells": 400000,
+ "results": [
+  {
+   "epsilon": "1",
+   "sensitivity": 1,
+   "draws": 400000,
+   "chi_square": 17.89648014716848,
+   "degrees_of_freedom": 20,
+   "p_value": 0.5946720304665922,
+   "mean": -0.0012225,
+   "mean_standard_error": 0.00214554607758467,
+   "variance": 1.8457160054937498,
+   "exact_variance": 1.8413471884155848,
+   "min": -11,
+   "max": 12
+  },
+  {
+   "epsilon": "1/2",
+   "sensitivity": 1,
+   "draws": 400000,
+   "chi_square": 40.85559324999857,
+   "degrees_of_freedom": 38,
+   "p_value": 0.3459963920786251,
+   "mean": 0.0005225,
+   "mean_standard_error": 0.004425888661632127,
+   "variance": 7.81335222699375,
+   "exact_variance": 7.835396178065527,
+   "min": -28,
+   "max": 29
+  },
+  {
+   "epsilon": "1/10",
+   "sensitivity": 1,
+   "draws": 400000,
+   "chi_square": 160.01718819138958,
+   "degrees_of_freedom": 154,
+   "p_value": 0.3532811717188852,
+   "mean": -0.0004025,
+   "mean_standard_error": 0.022351365541819206,
+   "variance": 199.97654733799376,
+   "exact_variance": 199.8334166336092,
+   "min": -130,
+   "max": 147
+  },
+  {
+   "epsilon": "2",
+   "sensitivity": 1,
+   "draws": 400000,
+   "chi_square": 7.670759924522243,
+   "degrees_of_freedom": 12,
+   "p_value": 0.811167934256092,
+   "mean": 0.0001825,
+   "mean_standard_error": 0.0009513553890150032,
+   "variance": 0.36115246669375,
+   "exact_variance": 0.36203083048315526,
+   "min": -6,
+   "max": 6
+  },
+  {
+   "epsilon": "1",
+   "sensitivity": 3,
+   "draws": 400000,
+   "chi_square": 65.77557820279148,
+   "degrees_of_freedom": 54,
+   "p_value": 0.13058762788672193,
+   "mean": 0.0031375,
+   "mean_standard_error": 0.006677247784924754,
+   "variance": 17.71605265609375,
+   "exact_variance": 17.834255192513016,
+   "min": -40,
+   "max": 38
+  },
+  {
+   "epsilon": "0.3",
+   "sensitivity": 2,
+   "draws": 400000,
+   "chi_square": 119.22733214209194,
+   "degrees_of_freedom": 108,
+   "p_value": 0.2164488259396055,
+   "mean": 0.01799,
+   "mean_standard_error": 0.014893153591075268,
+   "variance": 88.57931135989999,
+   "exact_variance": 88.72240955494325,
+   "min": -95,
+   "max": 85
+  }
+ ]
+}

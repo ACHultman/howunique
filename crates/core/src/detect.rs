@@ -539,6 +539,11 @@ pub fn profile(col: &Column, rows: usize) -> ColumnProfile {
             }
         }
     }
+    // Long values that repeat are category labels, not prose. Free text
+    // identifies people when most of it was written once.
+    if present >= 20 && (distinct as f64) < 0.2 * present as f64 {
+        findings.retain(|f| f.kind != FindingKind::FreeText);
+    }
     findings.sort_by_key(|f| std::cmp::Reverse(f.severity));
     let max_entropy = if rows > 1 { n.log2() } else { 1.0 };
     ColumnProfile {
@@ -667,6 +672,17 @@ mod tests {
             .collect();
         let (c, n) = col("notes", &vals);
         assert!(profile(&c, n).has(FindingKind::FreeText));
+        // The same long label many times over is a category.
+        let labels: Vec<String> = (0..400)
+            .map(|i| {
+                format!(
+                    "Abandoned or uninsured vehicle request, case type {}",
+                    i % 4
+                )
+            })
+            .collect();
+        let (c, n) = col("request_type", &labels);
+        assert!(!profile(&c, n).has(FindingKind::FreeText));
     }
 
     #[test]

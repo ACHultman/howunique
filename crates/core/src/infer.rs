@@ -276,7 +276,9 @@ pub fn parse_datetime(v: &[u8]) -> Option<(i64, TimePrecision)> {
             }
         }
     }
-    if h > 23 || mi > 59 || s > 60 {
+    // A leap second is written 23:59:60 and nowhere else. It lands on the
+    // first instant of the next day, as POSIX time has it.
+    if h > 23 || mi > 59 || s > 60 || (s == 60 && !(h == 23 && mi == 59)) {
         return None;
     }
     Some((
