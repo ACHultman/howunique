@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__SCRIPT_HASH__' 'wasm-unsafe-eval'; style-src '__STYLE_HASH__'; img-src data:; base-uri 'none'; form-action 'none'; webrtc 'block'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How identifying is this dataset? Drop a CSV and measure it. The file never leaves this tab.">
+<title>howunique: how identifying is this dataset?</title>
+<style>/*__STYLE__*/</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>howunique</h1>
+  <p class="tag">How identifying is this dataset, before you share it?</p>
+</header>
+
+<main>
+<section id="intake">
+  <div id="drop" tabindex="0" role="button" aria-label="Choose a CSV file">
+    <p class="drop-main">Drop a CSV here, or click to choose one.</p>
+    <p class="drop-sub">The file is read inside this tab and goes nowhere.</p>
+    <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden>
+  </div>
+  <p class="or">No file to hand? <button id="demo" type="button">Use 5,000 synthetic patients</button></p>
+  <details id="proof">
+    <summary>Why you can believe "goes nowhere"</summary>
+    <p>This page is one file. Its Content Security Policy starts from <code>default-src 'none'</code>, has no <code>connect-src</code>, and names no URL at all: the only script and the only stylesheet allowed to run are the ones inlined in this file, identified by their SHA-256 hashes. Under that policy the browser refuses every <code>fetch</code>, <code>XMLHttpRequest</code>, WebSocket, beacon, worker, frame, form post and remote image, script or stylesheet this page could attempt, including any I might have written by mistake. The analysis is a WebAssembly module embedded in the file, so loading it needs no request either.</p>
+    <p>Check it yourself: open the network tab, then drop a file. Or switch your network off first. Or save this page to disk and open the copy. A Playwright test in the repository records every request and fails if one appears after the document has loaded.</p>
+    <p>What a policy cannot stop is the tab navigating somewhere else, or opening a new window. This page does neither, you would see it happen, and the same test checks that it does not.</p>
+    <p><button id="selftest" type="button">Try to make a request now</button> <span id="selftest-out" role="status"></span></p>
+  </details>
+  <p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="controls" hidden>
+  <h2>Columns</h2>
+  <p class="hint">Say what each column is. Quasi-identifiers are what someone else could already know about a person. Sensitive columns are what they should not learn.</p>
+  <div id="roles"></div>
+  <div class="row-controls">
+    <label>This file is a sample of
+      <select id="fraction">
+        <option value="">unknown / everyone</option>
+        <option value="0.5">50%</option>
+        <option value="0.2">20%</option>
+        <option value="0.1">10%</option>
+        <option value="0.05">5%</option>
+        <option value="0.01">1%</option>
+      </select>
+      of the population
+    </label>
+    <button id="rerun" type="button">Measure again</button>
+  </div>
+</section>
+
+<section id="report" hidden></section>
+
+<section id="fix" hidden>
+  <h2>What would fix it</h2>
+  <p class="hint">Searches generalisations (bin numbers, truncate dates and postcodes, merge rare categories, drop a column) for the cheapest set that puts every row in a group of at least k.</p>
+  <div class="row-controls">
+    <label>Target k <input id="target-k" type="number" min="2" max="1000" value="5"></label>
+    <label>Suppress at most <input id="max-supp" type="number" min="0" max="50" value="2" step="1">% of rows</label>
+    <button id="run-fix" type="button">Search</button>
+  </div>
+  <div id="fix-out"></div>
+</section>
+</main>
+
+<footer>
+  <p>This is a demo of <a href="https://github.com/ACHultman/howunique" rel="noopener noreferrer">howunique</a>, a command-line tool and MCP server written in Rust. The CLI also reads Parquet, scales to tens of millions of rows, checks count tables, links against auxiliary files and releases counts with differential privacy.</p>
+  <p>The numbers measure risk under stated assumptions. They do not certify a file as safe to share.</p>
+  <p id="version"></p>
+</footer>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

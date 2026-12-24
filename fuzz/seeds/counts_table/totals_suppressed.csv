@@ -1,0 +1,10 @@
+region,sex,count
+north,F,12
+north,M,3
+north,Total,15
+south,F,<5
+south,M,40
+south,Total,44
+Total,F,16
+Total,M,43
+Total,Total,59

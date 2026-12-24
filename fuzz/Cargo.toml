@@ -1,0 +1,58 @@
+[package]
+name = "howunique-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Keep this crate out of the main workspace.
+[workspace]
+
+[features]
+# Off by default so each run is single-threaded and reproducible.
+parallel = ["howunique-core/parallel"]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+howunique-core = { path = "../crates/core", default-features = false }
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "csv_reader"
+path = "fuzz_targets/csv_reader.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "infer_parsers"
+path = "fuzz_targets/infer_parsers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rational"
+path = "fuzz_targets/rational.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "counts_table"
+path = "fuzz_targets/counts_table.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "generalise"
+path = "fuzz_targets/generalise.rs"
+test = false
+doc = false
+bench = false

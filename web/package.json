@@ -1,0 +1,13 @@
+{
+  "name": "howunique-web",
+  "private": true,
+  "type": "module",
+  "description": "Tests for the howunique browser demo",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

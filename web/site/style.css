@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1c1b1a; --bg: #fbfaf8; --mut: #6b6862; --line: #dcd8d0; --card: #ffffff;
+  --bad: #a8261c; --warn: #8a5a00; --ok: #1b6e3a; --bar: #35557f; --accent: #35557f;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e9e6e1; --bg: #151514; --mut: #9a968f; --line: #34322f; --card: #1d1c1b;
+    --bad: #ff8a80; --warn: #e0b050; --ok: #7bd49a; --bar: #7fa3d9; --accent: #9dbbe8; }
+}
+* { box-sizing: border-box; }
+body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg);
+  max-width: 940px; margin: 0 auto; padding: 32px 20px 72px; }
+header h1 { font: 600 22px/1.2 ui-monospace, Menlo, Consolas, monospace; margin: 0; }
+.tag { margin: 4px 0 28px; color: var(--mut); }
+h2 { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--mut);
+  margin: 38px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 5px; font-weight: 600; }
+#drop { border: 2px dashed var(--line); border-radius: 10px; padding: 38px 20px; text-align: center; cursor: pointer;
+  background: var(--card); transition: border-color .15s; }
+#drop:hover, #drop:focus-visible, #drop.over { border-color: var(--accent); outline: none; }
+.drop-main { font-size: 18px; margin: 0; }
+.drop-sub { margin: 6px 0 0; color: var(--mut); }
+.or { color: var(--mut); margin: 14px 0; }
+button { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+select, input[type=number] { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 6px; }
+input[type=number] { width: 5.5em; }
+details { color: var(--mut); font-size: 15px; }
+details summary { cursor: pointer; }
+details p { max-width: 70ch; }
+#status { min-height: 1.5em; color: var(--mut); }
+#status.err { color: var(--bad); }
+.hint { color: var(--mut); font-size: 15px; max-width: 75ch; margin: 0 0 12px; }
+#roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 18px; }
+.role { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.role code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 16px 0 0; }
+code { font: 14px ui-monospace, Menlo, Consolas, monospace; }
+.big { font-size: 64px; font-weight: 700; line-height: 1.02; margin: 26px 0 0; letter-spacing: -.02em; }
+.big small { font-size: 19px; font-weight: 400; color: var(--mut); letter-spacing: 0; }
+.lead { font-size: 18px; margin: 8px 0 0; max-width: 70ch; }
+.mut { color: var(--mut); }
+.bad { color: var(--bad); } .ok { color: var(--ok); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--mut); font-size: 12.5px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars .bar-row { display: grid; grid-template-columns: 64px 1fr 190px; gap: 12px; align-items: center; margin: 4px 0; font-size: 15px; }
+.track { background: var(--line); height: 14px; border-radius: 3px; overflow: hidden; }
+.fill { background: var(--bar); height: 100%; width: 0; }
+.chip { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin: 1px 4px 1px 0; white-space: nowrap; }
+.chip.direct { border-color: var(--bad); color: var(--bad); }
+.chip.quasi { border-color: var(--warn); color: var(--warn); }
+ul { padding-left: 20px; margin: 6px 0; }
+pre { font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+footer { margin-top: 56px; font-size: 14px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 14px; }
+a { color: var(--accent); }
+@media (max-width: 560px) { .big { font-size: 46px; } .bars .bar-row { grid-template-columns: 48px 1fr; } .bars .bar-row .mut { grid-column: 2; } }

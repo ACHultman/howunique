@@ -1,0 +1,7 @@
+ward	age_band	n
+A	0-17	*
+A	18-64	120
+A	All	123
+B	0-17	0
+B	18-64	7
+B	All	7

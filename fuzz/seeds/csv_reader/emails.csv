@@ -1,0 +1,4 @@
+email,phone,ip
+alice@example.com,+1 555 0100,192.0.2.1
+bob@example.org,555-0101,198.51.100.7
+carol@example.net,(555) 0102,2001:db8::1
