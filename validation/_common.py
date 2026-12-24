@@ -16,19 +16,15 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-_SCRATCH = (
-    "/private/tmp/claude-501/-Users-adam-dev/"
-    "8f9e422c-5f31-47e5-a21b-e9efb95320c7/scratchpad/reid"
-)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 DEFAULT_BIN = os.environ.get(
     "HOWUNIQUE_BIN",
     os.path.join(os.path.dirname(_HERE), "target", "release", "howunique"),
 )
-DEFAULT_ADULT = os.environ.get("ADULT_CSV", f"{_SCRATCH}/data/adult.csv")
+DEFAULT_ADULT = os.environ.get("ADULT_CSV", os.path.join(_HERE, "data", "adult.csv"))
 DEFAULT_ARX_ADULT = os.environ.get(
-    "ARX_ADULT_CSV", f"{_SCRATCH}/research/data/arx_adult/adult.csv"
+    "ARX_ADULT_CSV", os.path.join(_HERE, "data", "arx_adult.csv")
 )
 DEFAULT_RESULTS = os.environ.get("VALIDATION_RESULTS", os.path.join(_HERE, "results"))
 

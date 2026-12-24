@@ -32,6 +32,8 @@ pub fn pct(x: f64) -> String {
         "0%".into()
     } else if p < 0.01 {
         "<0.01%".into()
+    } else if x < 1.0 && p >= 99.995 {
+        ">99.99%".into()
     } else if p < 10.0 || (p >= 99.95 && x < 1.0) {
         format!("{p:.2}%")
     } else {
@@ -939,6 +941,7 @@ mod tests {
         assert_eq!(pct(0.368), "36.8%");
         assert_eq!(pct(1.0), "100.0%");
         assert_eq!(pct(0.9999), "99.99%");
+        assert_eq!(pct(0.99999), ">99.99%");
         assert_eq!(
             esc("<a href=\"x\">&'"),
             "&lt;a href=&quot;x&quot;&gt;&amp;&#39;"

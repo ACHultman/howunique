@@ -7,3 +7,8 @@ node_modules
 /web/playwright-report
 *.ledger.json
 .DS_Store
+
+# Validation data is downloaded, never committed
+validation/data/
+.venv/
+__pycache__/

@@ -32,6 +32,7 @@ function pct(x) {
   const p = x * 100;
   if (x <= 0) return "0%";
   if (p < 0.01) return "<0.01%";
+  if (x < 1 && p >= 99.995) return ">99.99%";
   if (p < 10 || (p >= 99.95 && x < 1)) return p.toFixed(2) + "%";
   return p.toFixed(1) + "%";
 }
