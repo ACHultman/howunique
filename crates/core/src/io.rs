@@ -77,12 +77,11 @@ const BATCH: usize = 1 << 15;
 /// Read delimited text into a table, streaming.
 pub fn read_csv<R: Read>(reader: R, opts: &CsvOptions) -> Result<Table, String> {
     let mut buf = BufReader::with_capacity(1 << 18, reader);
-    let delimiter = match opts.delimiter {
-        Some(d) => d,
-        None => {
-            let head = buf.fill_buf().map_err(|e| format!("read error: {e}"))?;
-            sniff_delimiter(head)
-        }
+    let delimiter = if let Some(d) = opts.delimiter {
+        d
+    } else {
+        let head = buf.fill_buf().map_err(|e| format!("read error: {e}"))?;
+        sniff_delimiter(head)
     };
     let mut rdr = csv::ReaderBuilder::new()
         .delimiter(delimiter)
@@ -90,9 +89,12 @@ pub fn read_csv<R: Read>(reader: R, opts: &CsvOptions) -> Result<Table, String> 
         .flexible(true)
         .from_reader(buf);
     let mut first = csv::ByteRecord::new();
-    let got = rdr
-        .read_byte_record(&mut first)
-        .map_err(|e| format!("could not parse the input as delimited text: {}", e.kind_label()))?;
+    let got = rdr.read_byte_record(&mut first).map_err(|e| {
+        format!(
+            "could not parse the input as delimited text: {}",
+            e.kind_label()
+        )
+    })?;
     if !got {
         return Err("the input is empty".into());
     }
@@ -170,7 +172,8 @@ pub fn for_each_record<R: Read>(
         if first {
             first = false;
             if opts.no_header {
-                let names: csv::ByteRecord = (1..=rec.len()).map(|i| format!("column_{i}")).collect();
+                let names: csv::ByteRecord =
+                    (1..=rec.len()).map(|i| format!("column_{i}")).collect();
                 visit(None, &names)?;
             } else {
                 visit(None, &rec)?;
@@ -258,7 +261,9 @@ mod tests {
             for_each_record(data, &opts, |i, rec| {
                 match i {
                     None => header = Some(rec.len()),
-                    Some(i) => rows.push((i, String::from_utf8_lossy(rec.get(0).unwrap()).into_owned())),
+                    Some(i) => {
+                        rows.push((i, String::from_utf8_lossy(rec.get(0).unwrap()).into_owned()))
+                    }
                 }
                 Ok(())
             })

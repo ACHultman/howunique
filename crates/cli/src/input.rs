@@ -39,7 +39,8 @@ fn is_parquet(path: &Path, file: &mut File, format: InputFormat) -> io::Result<b
 
 /// Load an already-open file.
 pub fn load_file(path: &Path, mut file: File, opts: &InputOptions) -> Result<Table, String> {
-    let parquet = is_parquet(path, &mut file, opts.format).map_err(|e| format!("read error: {e}"))?;
+    let parquet =
+        is_parquet(path, &mut file, opts.format).map_err(|e| format!("read error: {e}"))?;
     if parquet {
         return load_parquet(file, opts);
     }
@@ -118,7 +119,9 @@ pub fn visit_rows(
     mut visit: impl FnMut(Option<usize>, &[Vec<u8>]) -> Result<(), String>,
 ) -> Result<(), String> {
     if path == "-" {
-        return Err("writing a transformed copy needs a file path: stdin cannot be read twice".into());
+        return Err(
+            "writing a transformed copy needs a file path: stdin cannot be read twice".into(),
+        );
     }
     let p = Path::new(path);
     let mut file = File::open(p).map_err(|e| format!("cannot open {path}: {e}"))?;

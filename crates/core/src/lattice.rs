@@ -120,7 +120,10 @@ pub fn sample_rows(n: usize, m: usize, seed: u64) -> Vec<u32> {
 fn combo(table: &Table, cols: &[usize], s: &ClassStats) -> Combo {
     Combo {
         columns: cols.to_vec(),
-        names: cols.iter().map(|&c| table.columns[c].name.clone()).collect(),
+        names: cols
+            .iter()
+            .map(|&c| table.columns[c].name.clone())
+            .collect(),
         unique_share: s.unique_share(),
         uniques: s.uniques(),
         classes: s.classes,
@@ -342,9 +345,12 @@ mod tests {
 
     #[test]
     fn subsets_enumeration() {
-        assert_eq!(subsets(&[3, 5, 9], 2), vec![vec![3, 5], vec![3, 9], vec![5, 9]]);
+        assert_eq!(
+            subsets(&[3, 5, 9], 2),
+            vec![vec![3, 5], vec![3, 9], vec![5, 9]]
+        );
         assert_eq!(subsets(&[1, 2, 3, 4, 5], 3).len(), 10);
-        assert!(subsets(&[1], 2).is_empty());
+        assert_eq!(subsets(&[1], 2), [] as [std::vec::Vec<usize>; 0]);
     }
 
     /// With screening on, sets that pass are still counted exactly, and a

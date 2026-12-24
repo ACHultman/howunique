@@ -376,7 +376,11 @@ pub fn infer_dictionary(dict: &Dictionary) -> Inference {
         } else {
             None
         },
-        max_decimals: if ty == ColType::Float { max_decimals } else { 0 },
+        max_decimals: if ty == ColType::Float {
+            max_decimals
+        } else {
+            0
+        },
     }
 }
 
@@ -503,7 +507,10 @@ mod tests {
 
     #[test]
     fn inference() {
-        assert_eq!(infer_dictionary(&dict_of(&["1", "20", "-3"])).ty, ColType::Int);
+        assert_eq!(
+            infer_dictionary(&dict_of(&["1", "20", "-3"])).ty,
+            ColType::Int
+        );
         assert_eq!(infer_dictionary(&dict_of(&["1", "2.5"])).ty, ColType::Float);
         assert_eq!(infer_dictionary(&dict_of(&["1", "x"])).ty, ColType::Text);
         assert_eq!(infer_dictionary(&dict_of(&["yes", "No"])).ty, ColType::Bool);
@@ -517,7 +524,10 @@ mod tests {
         assert_eq!(i.time_precision, Some(TimePrecision::Second));
         let f = infer_dictionary(&dict_of(&["49.28273", "-123.12074"]));
         assert_eq!(f.max_decimals, 5);
-        assert_eq!(infer_dictionary(&dict_of(&["02139", "90210"])).ty, ColType::Text);
+        assert_eq!(
+            infer_dictionary(&dict_of(&["02139", "90210"])).ty,
+            ColType::Text
+        );
         let r = infer_dictionary(&dict_of(&["5", "17", "9"]));
         assert_eq!((r.min, r.max), (5.0, 17.0));
     }

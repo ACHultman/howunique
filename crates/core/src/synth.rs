@@ -45,11 +45,38 @@ impl Rng {
 }
 
 const OCCUPATIONS: [&str; 32] = [
-    "retail", "nursing", "teaching", "construction", "software", "driving", "cleaning",
-    "accounting", "cooking", "administration", "sales", "warehouse", "electrician", "plumbing",
-    "childcare", "security", "farming", "student", "retired", "unemployed", "law", "medicine",
-    "dentistry", "pharmacy", "journalism", "design", "music", "fishing", "forestry", "mining",
-    "aviation", "veterinary",
+    "retail",
+    "nursing",
+    "teaching",
+    "construction",
+    "software",
+    "driving",
+    "cleaning",
+    "accounting",
+    "cooking",
+    "administration",
+    "sales",
+    "warehouse",
+    "electrician",
+    "plumbing",
+    "childcare",
+    "security",
+    "farming",
+    "student",
+    "retired",
+    "unemployed",
+    "law",
+    "medicine",
+    "dentistry",
+    "pharmacy",
+    "journalism",
+    "design",
+    "music",
+    "fishing",
+    "forestry",
+    "mining",
+    "aviation",
+    "veterinary",
 ];
 
 const DIAGNOSES: [&str; 24] = [
@@ -58,14 +85,39 @@ const DIAGNOSES: [&str; 24] = [
 ];
 
 const AREAS: [&str; 22] = [
-    "Arbutus Ridge", "Downtown", "Dunbar-Southlands", "Fairview", "Grandview-Woodland",
-    "Hastings-Sunrise", "Kensington-Cedar Cottage", "Kerrisdale", "Killarney", "Kitsilano",
-    "Marpole", "Mount Pleasant", "Oakridge", "Renfrew-Collingwood", "Riley Park", "Shaughnessy",
-    "South Cambie", "Strathcona", "Sunset", "Victoria-Fraserview", "West End", "West Point Grey",
+    "Arbutus Ridge",
+    "Downtown",
+    "Dunbar-Southlands",
+    "Fairview",
+    "Grandview-Woodland",
+    "Hastings-Sunrise",
+    "Kensington-Cedar Cottage",
+    "Kerrisdale",
+    "Killarney",
+    "Kitsilano",
+    "Marpole",
+    "Mount Pleasant",
+    "Oakridge",
+    "Renfrew-Collingwood",
+    "Riley Park",
+    "Shaughnessy",
+    "South Cambie",
+    "Strathcona",
+    "Sunset",
+    "Victoria-Fraserview",
+    "West End",
+    "West Point Grey",
 ];
 
 const CATEGORIES: [&str; 8] = [
-    "construction", "music", "voices", "traffic", "dogs", "machinery", "alarms", "other",
+    "construction",
+    "music",
+    "voices",
+    "traffic",
+    "dogs",
+    "machinery",
+    "alarms",
+    "other",
 ];
 
 const LETTERS: &[u8] = b"ABCEGHJKLMNPRSTVXY";
@@ -203,7 +255,11 @@ pub fn write_csv<W: Write>(out: &mut W, opts: &SynthOptions) -> io::Result<()> {
             const DAYS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
             const DURATIONS: [&str; 6] = ["<1m", "1-5m", "5-15m", "15-60m", "1-4h", ">4h"];
             const DEVICES: [&str; 5] = [
-                "Safari/iOS", "Chrome/Android", "Chrome/macOS", "Firefox/Windows", "Chrome/Windows",
+                "Safari/iOS",
+                "Chrome/Android",
+                "Chrome/macOS",
+                "Firefox/Windows",
+                "Chrome/Windows",
             ];
             let mut r = Rng(opts.seed ^ 0x0153);
             for _ in 0..opts.rows {
@@ -279,9 +335,18 @@ mod tests {
         let p = read_csv(&gen(Kind::Patients, 400, 5000)[..], &CsvOptions::default()).unwrap();
         let roll = read_csv(&gen(Kind::Roll, 5000, 5000)[..], &CsvOptions::default()).unwrap();
         let on = [
-            (p.column_index("postcode").unwrap(), roll.column_index("postcode").unwrap()),
-            (p.column_index("birth_date").unwrap(), roll.column_index("birth_date").unwrap()),
-            (p.column_index("sex").unwrap(), roll.column_index("sex").unwrap()),
+            (
+                p.column_index("postcode").unwrap(),
+                roll.column_index("postcode").unwrap(),
+            ),
+            (
+                p.column_index("birth_date").unwrap(),
+                roll.column_index("birth_date").unwrap(),
+            ),
+            (
+                p.column_index("sex").unwrap(),
+                roll.column_index("sex").unwrap(),
+            ),
         ];
         let r = linkage(&p, &roll, &on);
         assert_eq!(r.matched_rows, 400);

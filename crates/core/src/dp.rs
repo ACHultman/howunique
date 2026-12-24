@@ -19,7 +19,10 @@ use std::fmt;
 pub enum DpError {
     Entropy(String),
     BadParameter(String),
-    BudgetExceeded { requested: String, remaining: String },
+    BudgetExceeded {
+        requested: String,
+        remaining: String,
+    },
 }
 
 impl fmt::Display for DpError {
@@ -582,9 +585,17 @@ mod tests {
     #[test]
     fn sampler_matches_pmf() {
         // (s, t): scale t/s, i.e. epsilon/sensitivity = s/t.
-        for (i, &(s, t)) in [(1u64, 1u64), (1, 10), (1, 2), (3, 1), (7, 13), (1, 100), (5, 2)]
-            .iter()
-            .enumerate()
+        for (i, &(s, t)) in [
+            (1u64, 1u64),
+            (1, 10),
+            (1, 2),
+            (3, 1),
+            (7, 13),
+            (1, 100),
+            (5, 2),
+        ]
+        .iter()
+        .enumerate()
         {
             let draws = 400_000;
             let (chi2, df, mean, var) = gof(s, t, 1000 + i as u64, draws);
@@ -595,7 +606,10 @@ mod tests {
             let alpha = (-(s as f64) / t as f64).exp();
             let true_var = 2.0 * alpha / ((1.0 - alpha) * (1.0 - alpha));
             let se_mean = (true_var / draws as f64).sqrt();
-            assert!(mean.abs() < 5.0 * se_mean + 1e-9, "s={s} t={t}: mean {mean}");
+            assert!(
+                mean.abs() < 5.0 * se_mean + 1e-9,
+                "s={s} t={t}: mean {mean}"
+            );
             assert!(
                 (var - true_var).abs() < 0.03 * true_var + 1e-3,
                 "s={s} t={t}: var {var} vs {true_var}"
@@ -614,8 +628,10 @@ mod tests {
         let mut a: HashMap<i64, f64> = HashMap::new();
         let mut b: HashMap<i64, f64> = HashMap::new();
         for _ in 0..draws {
-            *a.entry(10 + discrete_laplace(&mut rng, s, t).unwrap()).or_insert(0.0) += 1.0;
-            *b.entry(11 + discrete_laplace(&mut rng, s, t).unwrap()).or_insert(0.0) += 1.0;
+            *a.entry(10 + discrete_laplace(&mut rng, s, t).unwrap())
+                .or_insert(0.0) += 1.0;
+            *b.entry(11 + discrete_laplace(&mut rng, s, t).unwrap())
+                .or_insert(0.0) += 1.0;
         }
         let mut worst = 0f64;
         for (y, &ca) in &a {
@@ -626,7 +642,10 @@ mod tests {
         }
         // Sampling error on a ratio of two counts >= 2000 is about 3%.
         assert!(worst <= eps + 0.12, "empirical loss {worst} exceeds {eps}");
-        assert!(worst >= eps - 0.12, "loss {worst} suspiciously far below {eps}");
+        assert!(
+            worst >= eps - 0.12,
+            "loss {worst} suspiciously far below {eps}"
+        );
     }
 
     #[test]
@@ -643,7 +662,10 @@ mod tests {
             let p = (-(num as f64) / den as f64).exp();
             let se = (p * (1.0 - p) / f64::from(n)).sqrt();
             let got = f64::from(hits) / f64::from(n);
-            assert!((got - p).abs() <= 5.0 * se + 1e-12, "{num}/{den}: {got} vs {p}");
+            assert!(
+                (got - p).abs() <= 5.0 * se + 1e-12,
+                "{num}/{den}: {got} vs {p}"
+            );
         }
     }
 
@@ -674,7 +696,10 @@ mod tests {
         assert_eq!(Rational::parse("0.5").unwrap(), Rational { num: 1, den: 2 });
         assert_eq!(Rational::parse("2").unwrap(), Rational { num: 2, den: 1 });
         assert_eq!(Rational::parse("1/3").unwrap(), Rational { num: 1, den: 3 });
-        assert_eq!(Rational::parse("0.1").unwrap(), Rational { num: 1, den: 10 });
+        assert_eq!(
+            Rational::parse("0.1").unwrap(),
+            Rational { num: 1, den: 10 }
+        );
         assert_eq!(Rational::parse(".25").unwrap(), Rational { num: 1, den: 4 });
         assert!(Rational::parse("-1").is_err());
         assert!(Rational::parse("1e-3").is_err());

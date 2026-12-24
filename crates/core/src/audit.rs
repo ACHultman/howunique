@@ -164,12 +164,7 @@ fn buckets(s: &ClassStats) -> Vec<Bucket> {
 }
 
 /// Build the headline for one quasi-identifier set.
-pub fn headline(
-    table: &Table,
-    qi: &[usize],
-    chosen_by: &'static str,
-    pi: Option<f64>,
-) -> Headline {
+pub fn headline(table: &Table, qi: &[usize], chosen_by: &'static str, pi: Option<f64>) -> Headline {
     let s = class_stats(table, qi);
     let population = estimate(&s, pi.unwrap_or(1.0));
     let what_if = if pi.is_none() && s.uniques() > 0 {
@@ -266,7 +261,8 @@ pub fn audit(table: &Table, source: &str, opts: &AuditOptions) -> Result<Report,
         ),
     };
     let head = headline(table, &qi, chosen_by, pi);
-    let search_result = (!opts.skip_search && !qi.is_empty()).then(|| search(table, &qi, &opts.search));
+    let search_result =
+        (!opts.skip_search && !qi.is_empty()).then(|| search(table, &qi, &opts.search));
     let sens_reports: Vec<DiversityReport> = sensitive
         .iter()
         .filter(|s| !qi.contains(s))
@@ -444,9 +440,18 @@ mod tests {
         };
         let r = audit(&t, "patients.csv", &opts).unwrap();
         assert_eq!(r.rows, 3000);
-        assert_eq!(r.direct_identifiers, vec!["record_id".to_string(), "admitted_at".to_string()]);
-        assert!(!r.headline.quasi_identifiers.contains(&"record_id".to_string()));
-        assert!(!r.headline.quasi_identifiers.contains(&"diagnosis".to_string()));
+        assert_eq!(
+            r.direct_identifiers,
+            vec!["record_id".to_string(), "admitted_at".to_string()]
+        );
+        assert!(!r
+            .headline
+            .quasi_identifiers
+            .contains(&"record_id".to_string()));
+        assert!(!r
+            .headline
+            .quasi_identifiers
+            .contains(&"diagnosis".to_string()));
         assert_eq!(r.headline.chosen_by, "default");
         assert!(r.headline.unique_share > 0.9);
         assert_eq!(r.headline.min_k, 1);
@@ -477,7 +482,10 @@ mod tests {
             ..AuditOptions::default()
         };
         let mut r = audit(&t, "x", &opts).unwrap();
-        assert_eq!(r.headline.quasi_identifiers, vec!["age".to_string(), "sex".to_string()]);
+        assert_eq!(
+            r.headline.quasi_identifiers,
+            vec!["age".to_string(), "sex".to_string()]
+        );
         assert!(r.headline.what_if.is_empty());
         assert!((r.headline.population.sampling_fraction - 0.05).abs() < 1e-12);
         apply_policy(
@@ -493,7 +501,13 @@ mod tests {
         assert!(!p.passed);
         assert_eq!(p.violations.len(), 3);
         let mut ok = audit(&t, "x", &opts).unwrap();
-        apply_policy(&mut ok, &Policy { min_k: Some(1), ..Policy::default() });
+        apply_policy(
+            &mut ok,
+            &Policy {
+                min_k: Some(1),
+                ..Policy::default()
+            },
+        );
         assert!(ok.policy.as_ref().unwrap().passed);
         let mut none = audit(&t, "x", &opts).unwrap();
         apply_policy(&mut none, &Policy::default());

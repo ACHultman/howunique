@@ -79,7 +79,7 @@ impl Codes {
 
     fn widen(&mut self, need: u32) {
         let next = match self {
-            Codes::U8(v) if need <= u32::from(u16::MAX) => {
+            Codes::U8(v) if u16::try_from(need).is_ok() => {
                 Codes::U16(v.iter().map(|&c| u16::from(c)).collect())
             }
             Codes::U8(v) => Codes::U32(v.iter().map(|&c| u32::from(c)).collect()),
@@ -91,9 +91,9 @@ impl Codes {
 
     /// Build from a full-width vector, choosing the narrowest representation.
     pub fn from_u32(v: Vec<u32>, max_code: u32) -> Self {
-        if max_code <= u32::from(u8::MAX) {
+        if u8::try_from(max_code).is_ok() {
             Codes::U8(v.into_iter().map(|c| c as u8).collect())
-        } else if max_code <= u32::from(u16::MAX) {
+        } else if u16::try_from(max_code).is_ok() {
             Codes::U16(v.into_iter().map(|c| c as u16).collect())
         } else {
             Codes::U32(v)
@@ -386,11 +386,7 @@ pub struct Table {
 /// Make a column name safe to show to a reader who should not see data:
 /// control characters removed, length capped.
 pub fn sanitise_name(name: &str) -> String {
-    let cleaned: String = name
-        .chars()
-        .filter(|c| !c.is_control())
-        .take(64)
-        .collect();
+    let cleaned: String = name.chars().filter(|c| !c.is_control()).take(64).collect();
     cleaned.trim().to_string()
 }
 
@@ -417,12 +413,15 @@ impl Table {
     }
 
     pub fn column_index(&self, name: &str) -> Option<usize> {
-        self.columns.iter().position(|c| c.name == name).or_else(|| {
-            let lower = name.to_ascii_lowercase();
-            self.columns
-                .iter()
-                .position(|c| c.name.to_ascii_lowercase() == lower)
-        })
+        self.columns
+            .iter()
+            .position(|c| c.name == name)
+            .or_else(|| {
+                let lower = name.to_ascii_lowercase();
+                self.columns
+                    .iter()
+                    .position(|c| c.name.to_ascii_lowercase() == lower)
+            })
     }
 
     pub fn heap_bytes(&self) -> usize {

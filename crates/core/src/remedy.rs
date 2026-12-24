@@ -200,7 +200,7 @@ fn mean_ncp(ladders: &[Ladder], node: &[usize]) -> f64 {
         / ladders.len() as f64
 }
 
-fn level<'a>(ladders: &'a [Ladder], i: usize, lv: usize) -> &'a Level {
+fn level(ladders: &[Ladder], i: usize, lv: usize) -> &Level {
     &ladders[i].levels[lv]
 }
 
@@ -256,7 +256,11 @@ pub fn remedy(table: &Table, ladders: &[Ladder], opts: &RemedyOptions) -> Remedy
         let s = cache.stats(&levels);
         evals += 1;
         let suppressed = s.rows_below(k);
-        let share = if n == 0 { 0.0 } else { suppressed as f64 / n as f64 };
+        let share = if n == 0 {
+            0.0
+        } else {
+            suppressed as f64 / n as f64
+        };
         // A plan that suppresses everything is not a plan.
         let feasible = share <= opts.max_suppression && (suppressed as usize) < n.max(1);
         if feasible || n == 0 {
@@ -303,7 +307,8 @@ pub fn remedy(table: &Table, ladders: &[Ladder], opts: &RemedyOptions) -> Remedy
                 let mut next = node.clone();
                 next[i] += 1;
                 let gain = suppressed.saturating_sub(cache.stats(&next).rows_below(k)) as f64;
-                let cost = (level(ladders, i, next[i]).ncp - level(ladders, i, node[i]).ncp).max(1e-9);
+                let cost =
+                    (level(ladders, i, next[i]).ncp - level(ladders, i, node[i]).ncp).max(1e-9);
                 let score = (gain + 1.0) / cost;
                 if pick.is_none_or(|p| score > p.0) {
                     pick = Some((score, i));
@@ -342,7 +347,11 @@ pub fn remedy(table: &Table, ladders: &[Ladder], opts: &RemedyOptions) -> Remedy
             target_k: k,
             changes,
             suppressed_rows: suppressed,
-            suppressed_share: if n == 0 { 0.0 } else { suppressed as f64 / n as f64 },
+            suppressed_share: if n == 0 {
+                0.0
+            } else {
+                suppressed as f64 / n as f64
+            },
             generalisation_loss: mean_ncp(ladders, &node),
             loss,
             after: Snapshot::of(&s, k),
@@ -384,7 +393,11 @@ mod tests {
     fn table(rows: &[(u32, u32, &str)]) -> Table {
         let mut b = TableBuilder::new(&["age", "zip", "sex"], BuildOptions::default());
         for &(a, z, s) in rows {
-            b.push_record([a.to_string().as_bytes(), format!("Z{z:04}").as_bytes(), s.as_bytes()]);
+            b.push_record([
+                a.to_string().as_bytes(),
+                format!("Z{z:04}").as_bytes(),
+                s.as_bytes(),
+            ]);
         }
         b.finish()
     }

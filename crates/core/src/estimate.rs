@@ -123,11 +123,13 @@ fn nelder_mead(f: impl Fn(f64, f64) -> f64, start: (f64, f64), step: f64) -> ((f
         pts.sort_by(|a, b| b.1.total_cmp(&a.1));
         let (best, mid, worst) = (pts[0], pts[1], pts[2]);
         let spread = (best.0 .0 - worst.0 .0).abs() + (best.0 .1 - worst.0 .1).abs();
-        if spread < 1e-11 || (best.1 - worst.1).abs() < 1e-13 * (1.0 + best.1.abs()) && spread < 1e-7 {
+        if spread < 1e-11
+            || (best.1 - worst.1).abs() < 1e-13 * (1.0 + best.1.abs()) && spread < 1e-7
+        {
             break;
         }
-        let cx = (best.0 .0 + mid.0 .0) / 2.0;
-        let cy = (best.0 .1 + mid.0 .1) / 2.0;
+        let cx = f64::midpoint(best.0 .0, mid.0 .0);
+        let cy = f64::midpoint(best.0 .1, mid.0 .1);
         let at = |t: f64| {
             let p = (cx + t * (cx - worst.0 .0), cy + t * (cy - worst.0 .1));
             (p, f(p.0, p.1))
@@ -145,8 +147,8 @@ fn nelder_mead(f: impl Fn(f64, f64) -> f64, start: (f64, f64), step: f64) -> ((f
             } else {
                 for i in 1..3 {
                     let p = (
-                        (pts[i].0 .0 + best.0 .0) / 2.0,
-                        (pts[i].0 .1 + best.0 .1) / 2.0,
+                        f64::midpoint(pts[i].0 .0, best.0 .0),
+                        f64::midpoint(pts[i].0 .1, best.0 .1),
                     );
                     pts[i] = (p, f(p.0, p.1));
                 }
@@ -198,7 +200,10 @@ pub fn fit_pitman(fof: &[(u32, u64)], pop: f64) -> Option<PitmanFit> {
             v
         }
     };
-    let c1 = fof.iter().find(|&&(j, _)| j == 1).map_or(0.0, |&(_, c)| c as f64);
+    let c1 = fof
+        .iter()
+        .find(|&&(j, _)| j == 1)
+        .map_or(0.0, |&(_, c)| c as f64);
     let c2 = fof
         .iter()
         .find(|&&(j, _)| j == 2)
@@ -212,7 +217,13 @@ pub fn fit_pitman(fof: &[(u32, u64)], pop: f64) -> Option<PitmanFit> {
     if a0 > 0.0 && a0 < 1.0 && t0 > -a0 && t0.is_finite() {
         starts.push(((a0 / (1.0 - a0)).ln(), (t0 + a0).ln()));
     }
-    for &(al, th) in &[(0.5, 1.0), (0.1, 10.0), (0.9, 1.0), (0.5, 1000.0), (0.01, 100.0)] {
+    for &(al, th) in &[
+        (0.5, 1.0),
+        (0.1, 10.0),
+        (0.9, 1.0),
+        (0.5, 1000.0),
+        (0.01, 100.0),
+    ] {
         let al: f64 = al;
         starts.push(((al / (1.0 - al)).ln(), (th + al).ln()));
     }
@@ -266,7 +277,10 @@ pub fn hypergeometric_one(pop: f64, size: f64, n: f64) -> f64 {
 pub fn zayatz(fof: &[(u32, u64)], pop: f64) -> Option<f64> {
     let n: f64 = fof.iter().map(|&(j, c)| f64::from(j) * c as f64).sum();
     let u: f64 = fof.iter().map(|&(_, c)| c as f64).sum();
-    let c1 = fof.iter().find(|&&(j, _)| j == 1).map_or(0.0, |&(_, c)| c as f64);
+    let c1 = fof
+        .iter()
+        .find(|&&(j, _)| j == 1)
+        .map_or(0.0, |&(_, c)| c as f64);
     if n <= 0.0 || pop < n {
         return None;
     }
@@ -309,14 +323,21 @@ pub fn skinner_elliot_variance(fof: &[(u32, u64)], pi: f64) -> Option<f64> {
     let (n1, n2, n3) = (c(1), c(2), c(3));
     let theta = skinner_elliot(fof, pi)?;
     let denom = pi * n1 + 2.0 * (1.0 - pi) * n2;
-    Some(theta * theta * 2.0 * (1.0 - pi) * (3.0 * (1.0 - pi) * n3 + (2.0 - pi) * n2) / (denom * denom))
+    Some(
+        theta * theta * 2.0 * (1.0 - pi) * (3.0 * (1.0 - pi) * n3 + (2.0 - pi) * n2)
+            / (denom * denom),
+    )
 }
 
 /// Estimate population uniqueness for a sample with the given class sizes,
 /// drawn with sampling fraction `pi` (0 < pi <= 1).
 pub fn estimate(stats: &ClassStats, pi: f64) -> PopulationEstimate {
     let n = stats.rows;
-    let pi = if pi.is_finite() { pi.clamp(1e-12, 1.0) } else { 1.0 };
+    let pi = if pi.is_finite() {
+        pi.clamp(1e-12, 1.0)
+    } else {
+        1.0
+    };
     let pop = (n as f64 / pi).max(n as f64);
     let c1 = stats.uniques();
     let mut out = PopulationEstimate {
@@ -438,7 +459,10 @@ mod tests {
         let reps = 300;
         let mut total = 0.0;
         for _ in 0..reps {
-            total += crp(theta, alpha, n, &mut rng).iter().filter(|&&s| s == 1).count() as f64;
+            total += crp(theta, alpha, n, &mut rng)
+                .iter()
+                .filter(|&&s| s == 1)
+                .count() as f64;
         }
         let mean = total / f64::from(reps);
         let want = pitman_expected_uniques(theta, alpha, n as f64);
@@ -457,8 +481,17 @@ mod tests {
             // Theta is weakly identified, so do not compare it to the truth.
             // The fit must be at least as likely as the true parameters.
             let (n, u) = (s.rows as f64, s.classes as f64);
-            assert!(fit.log_likelihood >= pitman_ll(theta, alpha, &s.fof, n, u), "{fit:?}");
-            let (st, sa) = pitman_score(fit.theta, fit.alpha, &s.fof, s.rows as f64, s.classes as f64);
+            assert!(
+                fit.log_likelihood >= pitman_ll(theta, alpha, &s.fof, n, u),
+                "{fit:?}"
+            );
+            let (st, sa) = pitman_score(
+                fit.theta,
+                fit.alpha,
+                &s.fof,
+                s.rows as f64,
+                s.classes as f64,
+            );
             assert!(st.abs() < 1e-2 && sa.abs() < 1.0, "score {st} {sa}");
         }
     }
@@ -534,11 +567,18 @@ mod tests {
         // Simulation: theta is (sample uniques) / (population size of the
         // classes those sample uniques belong to).
         let mut rng = TestRng::new(8);
-        let pop: Vec<u32> = (0..200_000).map(|i| 1 + (i % 7) as u32 % 4 + u32::from(i % 11 == 0) * 3).collect();
+        let pop: Vec<u32> = (0..200_000)
+            .map(|i| 1 + (i % 7) as u32 % 4 + u32::from(i % 11 == 0) * 3)
+            .collect();
         let pi = 0.2;
         let sample = subsample(&pop, pi, &mut rng);
         let num = sample.iter().filter(|&&f| f == 1).count() as f64;
-        let den: f64 = pop.iter().zip(&sample).filter(|(_, &f)| f == 1).map(|(&big, _)| f64::from(big)).sum();
+        let den: f64 = pop
+            .iter()
+            .zip(&sample)
+            .filter(|(_, &f)| f == 1)
+            .map(|(&big, _)| f64::from(big))
+            .sum();
         let truth = num / den;
         let s = ClassStats::from_sizes(sample, KeyKind::Exact);
         let est = skinner_elliot(&s.fof, pi).unwrap();
@@ -560,6 +600,6 @@ mod tests {
         assert!(e.population_unique_share <= 1.0 && e.population_unique_share > 0.0);
         let empty = ClassStats::from_sizes(Vec::<u32>::new(), KeyKind::Exact);
         assert_eq!(estimate(&empty, 0.5).population_uniques, 0.0);
-        assert!(estimate(&s, f64::NAN).model == Model::Census);
+        assert_eq!(estimate(&s, f64::NAN).model, Model::Census);
     }
 }

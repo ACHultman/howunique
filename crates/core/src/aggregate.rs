@@ -128,7 +128,16 @@ pub struct CellsReport {
 fn is_total(v: &str) -> bool {
     matches!(
         v.trim().to_ascii_lowercase().as_str(),
-        "total" | "all" | "sum" | "overall" | "any" | "totals" | "grand total" | "(all)" | "*all*" | "_total"
+        "total"
+            | "all"
+            | "sum"
+            | "overall"
+            | "any"
+            | "totals"
+            | "grand total"
+            | "(all)"
+            | "*all*"
+            | "_total"
     )
 }
 
@@ -159,7 +168,10 @@ pub fn check_cells(
         total_id.push(tot);
     }
     let mut rep = CellsReport {
-        dimensions: dims.iter().map(|&d| table.columns[d].name.clone()).collect(),
+        dimensions: dims
+            .iter()
+            .map(|&d| table.columns[d].name.clone())
+            .collect(),
         count_column: table.columns[count_col].name.clone(),
         cells: n as u64,
         threshold,
@@ -515,7 +527,10 @@ pub fn histogram(
     cells.sort();
     let (keys, counts): (Vec<_>, Vec<_>) = cells.into_iter().unzip();
     Ok(Histogram {
-        dimensions: dims.iter().map(|&d| table.columns[d].name.clone()).collect(),
+        dimensions: dims
+            .iter()
+            .map(|&d| table.columns[d].name.clone())
+            .collect(),
         keys,
         counts,
         rows_dropped: dropped,
@@ -620,10 +635,18 @@ mod tests {
 
     #[test]
     fn differencing_between_releases() {
-        let week1 = table(&["area", "n"], &[&["North", "120"], &["South", "45"], &["West", "9"]]);
+        let week1 = table(
+            &["area", "n"],
+            &[&["North", "120"], &["South", "45"], &["West", "9"]],
+        );
         let week2 = table(
             &["area", "n"],
-            &[&["North", "121"], &["South", "45"], &["West", "30"], &["East", "2"]],
+            &[
+                &["North", "121"],
+                &["South", "45"],
+                &["West", "30"],
+                &["East", "2"],
+            ],
         );
         let r = check_differencing(&week1, 1, &week2, 1, 5).unwrap();
         assert_eq!(r.cells_compared, 3);
@@ -654,11 +677,19 @@ mod tests {
         assert_eq!(h.max_rows_per_contributor, Some(3));
         assert_eq!(h.counts.iter().sum::<u64>(), 3);
         // N/2 keeps its cell with a zero count: u1's only row there was dropped.
-        let n2 = h.keys.iter().position(|k| k == &["N".to_string(), "2".to_string()]).unwrap();
+        let n2 = h
+            .keys
+            .iter()
+            .position(|k| k == &["N".to_string(), "2".to_string()])
+            .unwrap();
         assert_eq!(h.counts[n2], 0);
         let full = histogram(&t, &[1, 2], None, 1, true).unwrap();
         assert_eq!(full.keys.len(), 4);
-        let s2 = full.keys.iter().position(|k| k == &["S".to_string(), "2".to_string()]).unwrap();
+        let s2 = full
+            .keys
+            .iter()
+            .position(|k| k == &["S".to_string(), "2".to_string()])
+            .unwrap();
         assert_eq!(full.counts[s2], 0);
         assert_eq!(full.counts.iter().sum::<u64>(), 5);
     }

@@ -63,7 +63,9 @@ fn canonical_column(col: &Column) -> Vec<Option<u64>> {
             let table: Vec<Option<u64>> = (0..dict.len() as u32)
                 .map(|c| (c != NULL_CODE).then(|| canonical(dict.get(c))))
                 .collect();
-            (0..codes.len()).map(|i| table[codes.get(i) as usize]).collect()
+            (0..codes.len())
+                .map(|i| table[codes.get(i) as usize])
+                .collect()
         }
         ColData::Wide { kind, vals } => vals
             .iter()
@@ -187,7 +189,7 @@ mod tests {
                 vec!["B2".into(), "1990".into()],
                 vec!["B2".into(), "1990".into()],
                 vec!["C3".into(), "2000".into()],
-                vec!["".into(), "2000".into()],
+                vec![String::new(), "2000".into()],
             ],
             100,
         );

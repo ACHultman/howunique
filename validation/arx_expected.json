@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/arx-deidentifier/arx/blob/master/src/test/org/deidentifier/arx/test/TestRiskMetrics.java",
+  "note": "Constants asserted by ARX's own unit tests on its adult.csv (30,162 rows) with every column that has a hierarchy file as a quasi-identifier, i.e. all nine columns. Statistics published in ARX's source, not records.",
+  "qi_set": "qi9_arx_all",
+  "average_risk": 0.6465751607983555,
+  "sample_uniqueness": 0.5142895033485844,
+  "population_uniqueness_dankar": {
+    "0.1": {"pitman": 0.27684993883653597, "zayatz": 0.3207402393466189},
+    "0.2": {"any": 0.3577099234829125},
+    "0.01": {"any": 0.1446083531167384}
+  }
+}

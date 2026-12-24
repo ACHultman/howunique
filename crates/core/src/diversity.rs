@@ -90,11 +90,15 @@ fn sensitive_ids(col: &Column) -> (Vec<u32>, usize, bool) {
                 rank[c as usize] = next;
             }
             rank[NULL_CODE as usize] = 0;
-            let mut ids: Vec<u32> = (0..codes.len()).map(|i| rank[codes.get(i) as usize]).collect();
+            let mut ids: Vec<u32> = (0..codes.len())
+                .map(|i| rank[codes.get(i) as usize])
+                .collect();
             // Without missing values rank 0 is unused: close the gap so the
             // domain size is the number of values actually present.
             if ids.iter().all(|&r| r != 0) {
-                ids.iter_mut().for_each(|r| *r -= 1);
+                for r in &mut ids {
+                    *r -= 1;
+                }
                 (ids, next as usize, true)
             } else {
                 (ids, next as usize + 1, true)
@@ -255,7 +259,7 @@ pub fn diversity(table: &Table, qi: &[usize], sensitive: usize) -> DiversityRepo
                     (p - q[s as usize]).abs() - q[s as usize]
                 })
                 .sum();
-            0.5 * (on + 1.0)
+            f64::midpoint(on, 1.0)
         };
         let t = t.clamp(0.0, 1.0);
         rep.t_max = rep.t_max.max(t);
@@ -394,7 +398,10 @@ mod tests {
         let got = diversity(&t, &[0, 1], 2);
         assert!((got.t_max - 0.375).abs() < 1e-12);
         // Second class alone.
-        let two: Vec<(u8, u8, i32)> = rows.iter().map(|&(c, _, s)| (u8::from(c == 1), 0, s)).collect();
+        let two: Vec<(u8, u8, i32)> = rows
+            .iter()
+            .map(|&(c, _, s)| (u8::from(c == 1), 0, s))
+            .collect();
         let t2 = build(&two, false, 1000);
         let d2 = diversity(&t2, &[0, 1], 2);
         // Classes: {6,8,11} (0.1667) and the other six values.
@@ -402,7 +409,17 @@ mod tests {
         assert!((d2.t_max - tmax2).abs() < 1e-12);
         let only: Vec<(u8, u8, i32)> = vec![(1, 0, 6), (1, 0, 8), (1, 0, 11)];
         let _ = only;
-        let p = [0.0, 0.0, 0.0, 1.0 / 3.0, 0.0, 1.0 / 3.0, 0.0, 0.0, 1.0 / 3.0];
+        let p = [
+            0.0,
+            0.0,
+            0.0,
+            1.0 / 3.0,
+            0.0,
+            1.0 / 3.0,
+            0.0,
+            0.0,
+            1.0 / 3.0,
+        ];
         let mut acc = 0.0;
         let mut total = 0.0;
         for x in p.iter().take(8) {

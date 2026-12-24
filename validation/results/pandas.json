@@ -1,0 +1,8251 @@
+{
+ "generated": "2026-12-24T21:48:39+00:00",
+ "versions": {
+  "howunique": "howunique 0.1.0",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "python": "3.13.12"
+ },
+ "inputs": {
+  "uci_adult": "adult.csv",
+  "arx_adult": "adult.csv"
+ },
+ "tolerance": {
+  "integers": 0,
+  "floats": 1e-12,
+  "arx_risk_constants": 1e-12,
+  "arx_population_estimates": 1e-06
+ },
+ "summary": {
+  "comparisons": 442,
+  "matches": 442,
+  "mismatches": 0,
+  "float_matches_not_bit_identical": 0
+ },
+ "skipped": [
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "skipped": "no column(s) ['relationship']"
+  }
+ ],
+ "comparisons": [
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 10771,
+   "reference": 10771,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 6.142317496391388e-05,
+   "reference": 6.142317496391388e-05,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 6.142317496391388e-05,
+   "reference": 6.142317496391388e-05,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 21790,
+   "reference": 21790.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 10,
+   "reference": 10,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 109,
+   "reference": 109,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.00030711587481956944,
+   "reference": 0.00030711587481956944,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.00030711587481956944,
+   "reference": 0.00030711587481956944,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 19174,
+   "reference": 19174.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 10,
+   "reference": 10,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 546,
+   "reference": 546,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 65,
+   "reference": 65,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0019962531863272014,
+   "reference": 0.0019962531863272014,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 65,
+   "reference": 65,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0019962531863272014,
+   "reference": 0.0019962531863272014,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 173,
+   "reference": 173,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.005313104634378551,
+   "reference": 0.005313104634378551,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 424,
+   "reference": 424,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.013021713092349743,
+   "reference": 0.013021713092349743,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 947,
+   "reference": 947,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.029083873345413225,
+   "reference": 0.029083873345413225,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 1929,
+   "reference": 1929,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.05924265225269494,
+   "reference": 0.05924265225269494,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.016768526765148492,
+   "reference": 0.016768526765148492,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.016768526765148492,
+   "reference": 0.016768526765148492,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 283,
+   "reference": 283.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 65,
+   "reference": 65,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 65,
+   "reference": 65,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 54,
+   "reference": 54,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 108,
+   "reference": 108,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 71,
+   "reference": 71,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 251,
+   "reference": 251,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 82,
+   "reference": 82,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 523,
+   "reference": 523,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 72,
+   "reference": 72,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 982,
+   "reference": 982,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 93,
+   "reference": 93,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 3148,
+   "reference": 3148,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 22,
+   "reference": 22,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 1497,
+   "reference": 1497,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 87,
+   "reference": 87,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 25987,
+   "reference": 25987,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 1947,
+   "reference": 1947,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 1038,
+   "reference": 1038,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.031878627806271306,
+   "reference": 0.031878627806271306,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 1038,
+   "reference": 1038,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.031878627806271306,
+   "reference": 0.031878627806271306,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 1594,
+   "reference": 1594,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.048954270446239366,
+   "reference": 0.048954270446239366,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 2308,
+   "reference": 2308,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.07088234390835663,
+   "reference": 0.07088234390835663,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 3340,
+   "reference": 3340,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.10257670218973619,
+   "reference": 0.10257670218973619,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 4611,
+   "reference": 4611,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.14161112987930347,
+   "reference": 0.14161112987930347,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.05979546082737017,
+   "reference": 0.05979546082737017,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.05979546082737017,
+   "reference": 0.05979546082737017,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 285,
+   "reference": 285.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 1038,
+   "reference": 1038,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 1038,
+   "reference": 1038,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 278,
+   "reference": 278,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 556,
+   "reference": 556,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 209,
+   "reference": 209,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 714,
+   "reference": 714,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 161,
+   "reference": 161,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 1032,
+   "reference": 1032,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 96,
+   "reference": 96,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 1271,
+   "reference": 1271,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 70,
+   "reference": 70,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 2121,
+   "reference": 2121,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 45,
+   "reference": 45,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 3175,
+   "reference": 3175,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 50,
+   "reference": 50,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital_status",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 22654,
+   "reference": 22654,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 15093,
+   "reference": 15093,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 10154,
+   "reference": 10154,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.3118454592917908,
+   "reference": 0.3118454592917908,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 10154,
+   "reference": 10154,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.3118454592917908,
+   "reference": 0.3118454592917908,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 14358,
+   "reference": 14358,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.4409569730659378,
+   "reference": 0.4409569730659378,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 19131,
+   "reference": 19131,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.5875433801173182,
+   "reference": 0.5875433801173182,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 25258,
+   "reference": 25258,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.7757132766192685,
+   "reference": 0.7757132766192685,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 30133,
+   "reference": 30133,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.9254322655938085,
+   "reference": 0.9254322655938085,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.46352998986517613,
+   "reference": 0.46352998986517613,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.46352998986517613,
+   "reference": 0.46352998986517613,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 3,
+   "reference": 3.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 10154,
+   "reference": 10154,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 10154,
+   "reference": 10154,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 2102,
+   "reference": 2102,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 4204,
+   "reference": 4204,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 1415,
+   "reference": 1415,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 4773,
+   "reference": 4773,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 960,
+   "reference": 960,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 6127,
+   "reference": 6127,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 373,
+   "reference": 373,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 4875,
+   "reference": 4875,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 89,
+   "reference": 89,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 2428,
+   "reference": 2428,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi6_pycanon_readme",
+   "qi": [
+    "age",
+    "education",
+    "occupation",
+    "relationship",
+    "sex",
+    "native_country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 19805,
+   "reference": 19805,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 15480,
+   "reference": 15480,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.47541537422069347,
+   "reference": 0.47541537422069347,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 15480,
+   "reference": 15480,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.47541537422069347,
+   "reference": 0.47541537422069347,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 19826,
+   "reference": 19826,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.6088879334172783,
+   "reference": 0.6088879334172783,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 23905,
+   "reference": 23905,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.7341604987561807,
+   "reference": 0.7341604987561807,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 27819,
+   "reference": 27819,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.8543656521605602,
+   "reference": 0.8543656521605602,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 31003,
+   "reference": 31003,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.9521513467031111,
+   "reference": 0.9521513467031111,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.6082429900801573,
+   "reference": 0.6082429900801573,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.6082429900801573,
+   "reference": 0.6082429900801573,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 15480,
+   "reference": 15480,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 15480,
+   "reference": 15480,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 2173,
+   "reference": 2173,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 4346,
+   "reference": 4346,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 1227,
+   "reference": 1227,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 4079,
+   "reference": 4079,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 618,
+   "reference": 618,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 3914,
+   "reference": 3914,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 248,
+   "reference": 248,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 3184,
+   "reference": 3184,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 59,
+   "reference": 59,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 1558,
+   "reference": 1558,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 32561,
+   "reference": 32561,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 21257,
+   "reference": 21257,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 17048,
+   "reference": 17048,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.523571143392402,
+   "reference": 0.523571143392402,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 17048,
+   "reference": 17048,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.523571143392402,
+   "reference": 0.523571143392402,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 21526,
+   "reference": 21526,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.6610976321366051,
+   "reference": 0.6610976321366051,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 25434,
+   "reference": 25434,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.7811185160160928,
+   "reference": 0.7811185160160928,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 29024,
+   "reference": 29024,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.8913731150763183,
+   "reference": 0.8913731150763183,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 31476,
+   "reference": 31476,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.9666779275820767,
+   "reference": 0.9666779275820767,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.6528362151039587,
+   "reference": 0.6528362151039587,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.6528362151039587,
+   "reference": 0.6528362151039587,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 17048,
+   "reference": 17048,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 17048,
+   "reference": 17048,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 2239,
+   "reference": 2239,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 4478,
+   "reference": 4478,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 1173,
+   "reference": 1173,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 3908,
+   "reference": 3908,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 570,
+   "reference": 570,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 3590,
+   "reference": 3590,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 186,
+   "reference": 186,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 2452,
+   "reference": 2452,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 41,
+   "reference": 41,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 1085,
+   "reference": 1085,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "uci_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital_status",
+    "education",
+    "native_country",
+    "workclass",
+    "occupation",
+    "income"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 9782,
+   "reference": 9782,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 6.630860022544923e-05,
+   "reference": 6.630860022544923e-05,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 6.630860022544923e-05,
+   "reference": 6.630860022544923e-05,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 20380,
+   "reference": 20380.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi1_sex",
+   "qi": [
+    "sex"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 10,
+   "reference": 10,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 87,
+   "reference": 87,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.0,
+   "reference": 0.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.0003315430011272462,
+   "reference": 0.0003315430011272462,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.0003315430011272462,
+   "reference": 0.0003315430011272462,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 18038,
+   "reference": 18038.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 87,
+   "reference": 87,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 9,
+   "reference": 9,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi2_sex_race",
+   "qi": [
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 30075,
+   "reference": 30075,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 528,
+   "reference": 528,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 62,
+   "reference": 62,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.0020555666069889266,
+   "reference": 0.0020555666069889266,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 62,
+   "reference": 62,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.0020555666069889266,
+   "reference": 0.0020555666069889266,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 180,
+   "reference": 180,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.005967774020290432,
+   "reference": 0.005967774020290432,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 425,
+   "reference": 425,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.014090577547907964,
+   "reference": 0.014090577547907964,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 985,
+   "reference": 985,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.03265698561103375,
+   "reference": 0.03265698561103375,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 1868,
+   "reference": 1868,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.06193223261056959,
+   "reference": 0.06193223261056959,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.0175054704595186,
+   "reference": 0.0175054704595186,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.0175054704595186,
+   "reference": 0.0175054704595186,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 273,
+   "reference": 273.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 62,
+   "reference": 62,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 62,
+   "reference": 62,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 59,
+   "reference": 59,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 118,
+   "reference": 118,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 70,
+   "reference": 70,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 245,
+   "reference": 245,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 84,
+   "reference": 84,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 560,
+   "reference": 560,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 64,
+   "reference": 64,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 883,
+   "reference": 883,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 86,
+   "reference": 86,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 2802,
+   "reference": 2802,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 17,
+   "reference": 17,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 1105,
+   "reference": 1105,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 86,
+   "reference": 86,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi3_age_sex_race",
+   "qi": [
+    "age",
+    "sex",
+    "race"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 24387,
+   "reference": 24387,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 1595,
+   "reference": 1595,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 843,
+   "reference": 843,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.027949074995026853,
+   "reference": 0.027949074995026853,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 843,
+   "reference": 843,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.027949074995026853,
+   "reference": 0.027949074995026853,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 1311,
+   "reference": 1311,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.043465287447781976,
+   "reference": 0.043465287447781976,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 1893,
+   "reference": 1893,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.06276109011338771,
+   "reference": 0.06276109011338771,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 2740,
+   "reference": 2740,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.09084278230886546,
+   "reference": 0.09084278230886546,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 3775,
+   "reference": 3775,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.12515748292553544,
+   "reference": 0.12515748292553544,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.05288110867979577,
+   "reference": 0.05288110867979577,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.05288110867979577,
+   "reference": 0.05288110867979577,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 446,
+   "reference": 446.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 843,
+   "reference": 843,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 843,
+   "reference": 843,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 234,
+   "reference": 234,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 468,
+   "reference": 468,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 169,
+   "reference": 169,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 582,
+   "reference": 582,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 132,
+   "reference": 132,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 847,
+   "reference": 847,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 77,
+   "reference": 77,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 1035,
+   "reference": 1035,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 55,
+   "reference": 55,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 1685,
+   "reference": 1685,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 38,
+   "reference": 38,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 2710,
+   "reference": 2710,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 47,
+   "reference": 47,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi4_with_missing",
+   "qi": [
+    "workclass",
+    "education",
+    "marital-status",
+    "native-country"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 21992,
+   "reference": 21992,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 18109,
+   "reference": 18109,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 14021,
+   "reference": 14021,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.4648564418805119,
+   "reference": 0.4648564418805119,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 14021,
+   "reference": 14021,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.4648564418805119,
+   "reference": 0.4648564418805119,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 18073,
+   "reference": 18073,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.5991976659372721,
+   "reference": 0.5991976659372721,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 21977,
+   "reference": 21977,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.728632053577349,
+   "reference": 0.728632053577349,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 25769,
+   "reference": 25769,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.8543531596048007,
+   "reference": 0.8543531596048007,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 28812,
+   "reference": 28812,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.9552416948478217,
+   "reference": 0.9552416948478217,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.6003912207413301,
+   "reference": 0.6003912207413301,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.6003912207413301,
+   "reference": 0.6003912207413301,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 2,
+   "reference": 2.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 14021,
+   "reference": 14021,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 14021,
+   "reference": 14021,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 2026,
+   "reference": 2026,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 4052,
+   "reference": 4052,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 1175,
+   "reference": 1175,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 3904,
+   "reference": 3904,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 598,
+   "reference": 598,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 3792,
+   "reference": 3792,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 237,
+   "reference": 237,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 3043,
+   "reference": 3043,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 52,
+   "reference": 52,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 1350,
+   "reference": 1350,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi8_arx",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows",
+   "reference_impl": "pandas",
+   "howunique": 30162,
+   "reference": 30162,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "classes",
+   "reference_impl": "pandas",
+   "howunique": 19502,
+   "reference": 19502,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "unique_rows",
+   "reference_impl": "pandas",
+   "howunique": 15512,
+   "reference": 15512,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "unique_share",
+   "reference_impl": "pandas",
+   "howunique": 0.5142895033485844,
+   "reference": 0.5142895033485844,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "min_k",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_2",
+   "reference_impl": "pandas",
+   "howunique": 15512,
+   "reference": 15512,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "share_below_2",
+   "reference_impl": "pandas",
+   "howunique": 0.5142895033485844,
+   "reference": 0.5142895033485844,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_3",
+   "reference_impl": "pandas",
+   "howunique": 19708,
+   "reference": 19708,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "share_below_3",
+   "reference_impl": "pandas",
+   "howunique": 0.6534049466215768,
+   "reference": 0.6534049466215768,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_5",
+   "reference_impl": "pandas",
+   "howunique": 23470,
+   "reference": 23470,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "share_below_5",
+   "reference_impl": "pandas",
+   "howunique": 0.7781314236456468,
+   "reference": 0.7781314236456468,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_10",
+   "reference_impl": "pandas",
+   "howunique": 26959,
+   "reference": 26959,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "share_below_10",
+   "reference_impl": "pandas",
+   "howunique": 0.893806776738943,
+   "reference": 0.893806776738943,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "rows_below_20",
+   "reference_impl": "pandas",
+   "howunique": 29285,
+   "reference": 29285,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "share_below_20",
+   "reference_impl": "pandas",
+   "howunique": 0.9709236788011405,
+   "reference": 0.9709236788011405,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk",
+   "reference_impl": "pandas",
+   "howunique": 0.6465751607983555,
+   "reference": 0.6465751607983555,
+   "abs_diff": 0.0,
+   "match": true,
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk_vs_classes_over_rows",
+   "reference_impl": "pandas",
+   "howunique": 0.6465751607983555,
+   "reference": 0.6465751607983555,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "identity check: mean of 1/size over rows equals classes/rows",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "median_row_class_size",
+   "reference_impl": "pandas",
+   "howunique": 1,
+   "reference": 1.0,
+   "abs_diff": 0.0,
+   "match": true,
+   "note": "reference: numpy median of each row's class size (mean of the two middle rows when the row count is even)",
+   "bit_identical": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].classes",
+   "reference_impl": "pandas",
+   "howunique": 15512,
+   "reference": 15512,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[1].rows",
+   "reference_impl": "pandas",
+   "howunique": 15512,
+   "reference": 15512,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].classes",
+   "reference_impl": "pandas",
+   "howunique": 2098,
+   "reference": 2098,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[2].rows",
+   "reference_impl": "pandas",
+   "howunique": 4196,
+   "reference": 4196,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].classes",
+   "reference_impl": "pandas",
+   "howunique": 1129,
+   "reference": 1129,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[3-4].rows",
+   "reference_impl": "pandas",
+   "howunique": 3762,
+   "reference": 3762,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].classes",
+   "reference_impl": "pandas",
+   "howunique": 553,
+   "reference": 553,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[5-9].rows",
+   "reference_impl": "pandas",
+   "howunique": 3489,
+   "reference": 3489,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].classes",
+   "reference_impl": "pandas",
+   "howunique": 176,
+   "reference": 176,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[10-19].rows",
+   "reference_impl": "pandas",
+   "howunique": 2326,
+   "reference": 2326,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].classes",
+   "reference_impl": "pandas",
+   "howunique": 34,
+   "reference": 34,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[20-49].rows",
+   "reference_impl": "pandas",
+   "howunique": 877,
+   "reference": 877,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[50-99].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].classes",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "class_sizes[100+].rows",
+   "reference_impl": "pandas",
+   "howunique": 0,
+   "reference": 0,
+   "abs_diff": 0.0,
+   "match": true
+  }
+ ],
+ "arx_published": [
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "mean_row_risk (ARX average risk)",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.6465751607983555,
+   "reference": 0.6465751607983555,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "unique_share (ARX sample uniqueness)",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.5142895033485844,
+   "reference": 0.5142895033485844,
+   "abs_diff": 0.0,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.1: pitman.population_uniques / N vs ARX Dankar[pitman]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.27603329768664847,
+   "reference": 0.27684993883653597,
+   "abs_diff": 0.0008166411498874981,
+   "match": false
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.1: pitman.population_uniques_asymptotic / N vs ARX Dankar[pitman]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.27684991628066924,
+   "reference": 0.27684993883653597,
+   "abs_diff": 2.255586672994525e-08,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.1: zayatz_population_uniques / N vs ARX Dankar[zayatz]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.3207402393401542,
+   "reference": 0.3207402393466189,
+   "abs_diff": 6.464662138938593e-12,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.2: headline population_unique_share (model=zayatz) vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.35770992347783154,
+   "reference": 0.3577099234829125,
+   "abs_diff": 5.080935672197029e-12,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.2: pitman.population_uniques / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.33465528081280216,
+   "reference": 0.3577099234829125,
+   "abs_diff": 0.023054642670110315,
+   "match": false
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.2: pitman.population_uniques_asymptotic / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.33662799518073006,
+   "reference": 0.3577099234829125,
+   "abs_diff": 0.021081928302182418,
+   "match": false
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.2: zayatz_population_uniques / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.35770992347783154,
+   "reference": 0.3577099234829125,
+   "abs_diff": 5.080935672197029e-12,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.01: headline population_unique_share (model=pitman) vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.1445654193019916,
+   "reference": 0.1446083531167384,
+   "abs_diff": 4.293381474679281e-05,
+   "match": false
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.01: pitman.population_uniques / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.1445654193019916,
+   "reference": 0.1446083531167384,
+   "abs_diff": 4.293381474679281e-05,
+   "match": false
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.01: pitman.population_uniques_asymptotic / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.1446083333585085,
+   "reference": 0.1446083531167384,
+   "abs_diff": 1.9758229885535883e-08,
+   "match": true
+  },
+  {
+   "dataset": "arx_adult",
+   "qi_set": "qi9_arx_all",
+   "qi": [
+    "sex",
+    "age",
+    "race",
+    "marital-status",
+    "education",
+    "native-country",
+    "workclass",
+    "occupation",
+    "salary-class"
+   ],
+   "sensitive": null,
+   "metric": "f=0.01: zayatz_population_uniques / N vs ARX Dankar[any]",
+   "reference_impl": "ARX TestRiskMetrics (published constants)",
+   "howunique": 0.2717127199567317,
+   "reference": 0.1446083531167384,
+   "abs_diff": 0.1271043668399933,
+   "match": false
+  }
+ ]
+}

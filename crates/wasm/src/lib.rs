@@ -47,7 +47,11 @@ fn audit_inner(data: &[u8], options: &str) -> Result<String, String> {
         },
         ..AuditOptions::default()
     };
-    let name = if o.name.is_empty() { "dropped file" } else { &o.name };
+    let name = if o.name.is_empty() {
+        "dropped file"
+    } else {
+        &o.name
+    };
     let mut rep = audit(&table, name, &opts)?;
     apply_policy(
         &mut rep,
@@ -150,13 +154,19 @@ mod tests {
     #[test]
     fn demo_round_trip() {
         let csv = demo_csv(500, 7);
-        let out = audit_csv(csv.as_bytes(), r#"{"name":"demo.csv","sensitive":["diagnosis"],"min_k":5}"#);
+        let out = audit_csv(
+            csv.as_bytes(),
+            r#"{"name":"demo.csv","sensitive":["diagnosis"],"min_k":5}"#,
+        );
         let v: serde_json::Value = serde_json::from_str(&out).unwrap();
         assert!(v.get("error").is_none(), "{out}");
         assert_eq!(v["rows"], 500);
         assert!(v["text"].as_str().unwrap().contains("of rows are unique"));
         assert_eq!(v["policy"]["passed"], false);
-        let fix = fix_csv(csv.as_bytes(), r#"{"qi":["age","sex","postcode"],"target_k":5}"#);
+        let fix = fix_csv(
+            csv.as_bytes(),
+            r#"{"qi":["age","sex","postcode"],"target_k":5}"#,
+        );
         let f: serde_json::Value = serde_json::from_str(&fix).unwrap();
         assert!(f.get("error").is_none(), "{fix}");
         assert!(f["plan"].is_object());
@@ -164,7 +174,8 @@ mod tests {
 
     #[test]
     fn errors_are_json() {
-        let v: serde_json::Value = serde_json::from_str(&audit_csv(b"a,b\n1,2\n", "{nope")).unwrap();
+        let v: serde_json::Value =
+            serde_json::from_str(&audit_csv(b"a,b\n1,2\n", "{nope")).unwrap();
         assert!(v["error"].as_str().unwrap().starts_with("bad options"));
         let v: serde_json::Value =
             serde_json::from_str(&audit_csv(b"a,b\n1,2\n", r#"{"qi":["zzz"]}"#)).unwrap();

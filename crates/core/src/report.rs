@@ -17,7 +17,7 @@ pub fn thousands(n: u64) -> String {
     let s = n.to_string();
     let mut out = String::with_capacity(s.len() + s.len() / 3);
     for (i, ch) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i) % 3 == 0 {
+        if i > 0 && (s.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(ch);
@@ -32,9 +32,7 @@ pub fn pct(x: f64) -> String {
         "0%".into()
     } else if p < 0.01 {
         "<0.01%".into()
-    } else if p < 10.0 {
-        format!("{p:.2}%")
-    } else if p >= 99.95 && x < 1.0 {
+    } else if p < 10.0 || (p >= 99.95 && x < 1.0) {
         format!("{p:.2}%")
     } else {
         format!("{p:.1}%")
@@ -53,7 +51,11 @@ fn list(names: &[String], max: usize) -> String {
     if names.len() <= max {
         names.join(", ")
     } else {
-        format!("{}, and {} more", names[..max].join(", "), names.len() - max)
+        format!(
+            "{}, and {} more",
+            names[..max].join(", "),
+            names.len() - max
+        )
     }
 }
 
@@ -98,8 +100,16 @@ pub fn render_text(r: &Report) -> String {
         o,
         "  on {} quasi-identifier column{}{}: {}",
         h.quasi_identifiers.len(),
-        if h.quasi_identifiers.len() == 1 { "" } else { "s" },
-        if h.chosen_by == "default" { " (default choice)" } else { "" },
+        if h.quasi_identifiers.len() == 1 {
+            ""
+        } else {
+            "s"
+        },
+        if h.chosen_by == "default" {
+            " (default choice)"
+        } else {
+            ""
+        },
         list(&h.quasi_identifiers, 12)
     );
     let below5 = h.below.iter().find(|b| b.k == 5).map_or(0.0, |b| b.share);
@@ -148,12 +158,18 @@ pub fn render_text(r: &Report) -> String {
                 model_name(w.model)
             );
         }
-        let _ = writeln!(o, "  Pass --sampling-fraction or --population to state which.");
+        let _ = writeln!(
+            o,
+            "  Pass --sampling-fraction or --population to state which."
+        );
     }
 
     let _ = writeln!(o, "\nIDENTIFYING ON THEIR OWN");
     if r.direct_identifiers.is_empty() {
-        let _ = writeln!(o, "  No column was flagged by pattern, name or cardinality.");
+        let _ = writeln!(
+            o,
+            "  No column was flagged by pattern, name or cardinality."
+        );
     } else {
         for name in &r.direct_identifiers {
             if let Some(c) = r.columns.iter().find(|c| &c.name == name) {
@@ -170,11 +186,7 @@ pub fn render_text(r: &Report) -> String {
             pct(s.threshold)
         );
         if s.minimal.is_empty() {
-            let _ = writeln!(
-                o,
-                "  None with up to {} columns.",
-                s.max_size
-            );
+            let _ = writeln!(o, "  None with up to {} columns.", s.max_size);
         }
         for c in s.minimal.iter().take(10) {
             let _ = writeln!(
@@ -186,9 +198,16 @@ pub fn render_text(r: &Report) -> String {
             );
         }
         if s.minimal.len() > 10 {
-            let _ = writeln!(o, "  ... and {} more (see the JSON report)", s.minimal.len() - 10);
+            let _ = writeln!(
+                o,
+                "  ... and {} more (see the JSON report)",
+                s.minimal.len() - 10
+            );
         }
-        let _ = writeln!(o, "\nMOST IDENTIFYING AT EACH SIZE (supersets of the sets above left out)");
+        let _ = writeln!(
+            o,
+            "\nMOST IDENTIFYING AT EACH SIZE (supersets of the sets above left out)"
+        );
         for (i, level) in s.top_by_size.iter().enumerate() {
             if let Some(c) = level.first() {
                 let _ = writeln!(
@@ -273,7 +292,13 @@ pub fn render_text(r: &Report) -> String {
     }
 
     let _ = writeln!(o, "\nCOLUMNS");
-    let w = r.columns.iter().map(|c| c.name.chars().count()).max().unwrap_or(4).clamp(4, 28);
+    let w = r
+        .columns
+        .iter()
+        .map(|c| c.name.chars().count())
+        .max()
+        .unwrap_or(4)
+        .clamp(4, 28);
     let _ = writeln!(
         o,
         "  {:<w$}  {:<9} {:>10} {:>8} {:>6}  flags",
@@ -338,7 +363,10 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
     );
     match &r.plan {
         None => {
-            let _ = writeln!(o, "\nNo plan reaches the target within the suppression budget.");
+            let _ = writeln!(
+                o,
+                "\nNo plan reaches the target within the suppression budget."
+            );
         }
         Some(p) => {
             let _ = writeln!(
@@ -406,7 +434,11 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
         );
     }
     if r.single_changes.len() > 25 {
-        let _ = writeln!(o, "  ... {} more in the JSON report", r.single_changes.len() - 25);
+        let _ = writeln!(
+            o,
+            "  ... {} more in the JSON report",
+            r.single_changes.len() - 25
+        );
     }
     let _ = writeln!(
         o,
@@ -417,11 +449,16 @@ pub fn render_remedy_text(r: &Remedy, qi: &[String]) -> String {
 
 pub fn render_linkage_text(r: &LinkageReport) -> String {
     let mut o = String::new();
-    let on: Vec<String> = r
-        .on
-        .iter()
-        .map(|(a, b)| if a == b { a.clone() } else { format!("{a}={b}") })
-        .collect();
+    let on: Vec<String> =
+        r.on.iter()
+            .map(|(a, b)| {
+                if a == b {
+                    a.clone()
+                } else {
+                    format!("{a}={b}")
+                }
+            })
+            .collect();
     let _ = writeln!(
         o,
         "Joining {} rows to an auxiliary file of {} rows on {}\n",
@@ -476,7 +513,8 @@ pub fn render_cells_text(r: &CellsReport, diff: Option<&DifferencingReport>) -> 
         thousands(r.small_cells),
         r.threshold,
         thousands(r.rows_in_small_cells),
-        r.smallest_nonzero.map_or("none".to_string(), |v| v.to_string())
+        r.smallest_nonzero
+            .map_or("none".to_string(), |v| v.to_string())
     );
     let _ = writeln!(
         o,
@@ -485,7 +523,10 @@ pub fn render_cells_text(r: &CellsReport, diff: Option<&DifferencingReport>) -> 
         thousands(r.zero_cells)
     );
     if r.dimensions_with_totals.is_empty() {
-        let _ = writeln!(o, "  No total rows found, so suppression cannot be undone from this table alone.");
+        let _ = writeln!(
+            o,
+            "  No total rows found, so suppression cannot be undone from this table alone."
+        );
     } else {
         let _ = writeln!(
             o,
@@ -510,7 +551,11 @@ pub fn render_cells_text(r: &CellsReport, diff: Option<&DifferencingReport>) -> 
         }
     }
     if r.duplicate_keys > 0 {
-        let _ = writeln!(o, "  {} rows repeat an earlier row's dimension values.", thousands(r.duplicate_keys));
+        let _ = writeln!(
+            o,
+            "  {} rows repeat an earlier row's dimension values.",
+            thousands(r.duplicate_keys)
+        );
     }
     if let Some(d) = diff {
         let _ = writeln!(
@@ -583,7 +628,12 @@ fn tags(p: &ColumnProfile) -> String {
             Some(s) if s < 0.995 => format!(" {}", pct(s)),
             _ => String::new(),
         };
-        let _ = write!(o, "<span class=\"{class}\">{}{}</span>", esc(f.kind.label()), share);
+        let _ = write!(
+            o,
+            "<span class=\"{class}\">{}{}</span>",
+            esc(f.kind.label()),
+            share
+        );
     }
     o
 }
@@ -625,7 +675,11 @@ pub fn render_html(r: &Report) -> String {
     let _ = writeln!(
         o,
         "<p class=\"mut\">Quasi-identifiers{}: {}</p>",
-        if h.chosen_by == "default" { " (default choice)" } else { "" },
+        if h.chosen_by == "default" {
+            " (default choice)"
+        } else {
+            ""
+        },
         h.quasi_identifiers
             .iter()
             .map(|n| format!("<code>{}</code>", esc(n)))
@@ -697,7 +751,12 @@ pub fn render_html(r: &Report) -> String {
         o.push_str("<table><tr><th>Column</th><th>Why</th></tr>\n");
         for name in &r.direct_identifiers {
             if let Some(c) = r.columns.iter().find(|c| &c.name == name) {
-                let _ = writeln!(o, "<tr><td><code>{}</code></td><td>{}</td></tr>", esc(&c.name), tags(c));
+                let _ = writeln!(
+                    o,
+                    "<tr><td><code>{}</code></td><td>{}</td></tr>",
+                    esc(&c.name),
+                    tags(c)
+                );
             }
         }
         o.push_str("</table>\n<p class=\"mut\">These were left out of the quasi-identifier set. Remove or replace them first.</p>\n");
@@ -771,7 +830,11 @@ pub fn render_html(r: &Report) -> String {
     }
 
     for d in &r.sensitive {
-        let _ = writeln!(o, "<h2>Sensitive column: <code>{}</code></h2>", esc(&d.sensitive));
+        let _ = writeln!(
+            o,
+            "<h2>Sensitive column: <code>{}</code></h2>",
+            esc(&d.sensitive)
+        );
         let _ = writeln!(
             o,
             "<table><tr><th>Measure</th><th class=\"n\">Value</th><th>Meaning</th></tr>\n<tr><td>Distinct l-diversity</td><td class=\"n\">{}</td><td>Fewest distinct values in any group</td></tr>\n<tr><td>Entropy l-diversity</td><td class=\"n\">{:.2}</td><td>exp of the lowest group entropy</td></tr>\n<tr><td>Rows in single-value groups</td><td class=\"n\">{}</td><td>Their value is disclosed to anyone who can place them in the group</td></tr>\n<tr><td>t-closeness</td><td class=\"n\">{:.3}</td><td>Largest distance between a group's distribution and the table's ({} ground distance); mean {:.3}</td></tr></table>",
@@ -852,15 +915,25 @@ mod tests {
         assert_eq!(pct(0.368), "36.8%");
         assert_eq!(pct(1.0), "100.0%");
         assert_eq!(pct(0.9999), "99.99%");
-        assert_eq!(esc("<a href=\"x\">&'"), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
+        assert_eq!(
+            esc("<a href=\"x\">&'"),
+            "&lt;a href=&quot;x&quot;&gt;&amp;&#39;"
+        );
     }
 
     #[test]
     fn html_escapes_hostile_column_names_and_has_no_script() {
-        let csv = "\"<script>alert(1)</script>\",\"a\"\" onload=\"\"x\",plain\n1,2,3\n4,5,6\n1,5,3\n";
+        let csv =
+            "\"<script>alert(1)</script>\",\"a\"\" onload=\"\"x\",plain\n1,2,3\n4,5,6\n1,5,3\n";
         let t = read_csv(csv.as_bytes(), &CsvOptions::default()).unwrap();
         let mut r = audit(&t, "<img src=x>.csv", &AuditOptions::default()).unwrap();
-        apply_policy(&mut r, &Policy { min_k: Some(5), ..Policy::default() });
+        apply_policy(
+            &mut r,
+            &Policy {
+                min_k: Some(5),
+                ..Policy::default()
+            },
+        );
         let html = render_html(&r);
         assert!(!html.contains("<script"));
         assert!(!html.contains("<img"));

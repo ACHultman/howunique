@@ -59,7 +59,9 @@ impl FindingKind {
             FindingKind::NearUnique => "a different value on nearly every row",
             FindingKind::HighCardinality => "very many distinct values",
             FindingKind::NameSuggestsIdentifier => "a column name that suggests an identifier",
-            FindingKind::NameSuggestsSensitive => "a column name that suggests a sensitive attribute",
+            FindingKind::NameSuggestsSensitive => {
+                "a column name that suggests a sensitive attribute"
+            }
             FindingKind::HeaderLooksLikeData => "a header that looks like a data value",
         }
     }
@@ -143,7 +145,9 @@ static EMAIL: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,62}\.)+[A-Za-z]{2,24}$")
 });
 static PHONE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:\+[1-9][0-9 .\-()]{7,18}[0-9]|\(?[2-9][0-9]{2}\)?[ .\-][0-9]{3}[ .\-][0-9]{4}|0[0-9]{2,4}[ \-][0-9]{3,4}[ \-]?[0-9]{3,4})$")
+    re(
+        r"^(?:\+[1-9][0-9 .\-()]{7,18}[0-9]|\(?[2-9][0-9]{2}\)?[ .\-][0-9]{3}[ .\-][0-9]{4}|0[0-9]{2,4}[ \-][0-9]{3,4}[ \-]?[0-9]{3,4})$",
+    )
 });
 static SSN: LazyLock<Regex> = LazyLock::new(|| re(r"^([0-9]{3})-([0-9]{2})-([0-9]{4})$"));
 static SIN: LazyLock<Regex> = LazyLock::new(|| re(r"^[0-9]{3}[ \-]?[0-9]{3}[ \-]?[0-9]{3}$"));
@@ -157,21 +161,23 @@ static IPV4: LazyLock<Regex> = LazyLock::new(|| {
 });
 static IPV6: LazyLock<Regex> =
     LazyLock::new(|| re(r"^(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4}$"));
-static MAC: LazyLock<Regex> =
-    LazyLock::new(|| re(r"^[0-9A-Fa-f]{2}(?:[:\-][0-9A-Fa-f]{2}){5}$"));
+static MAC: LazyLock<Regex> = LazyLock::new(|| re(r"^[0-9A-Fa-f]{2}(?:[:\-][0-9A-Fa-f]{2}){5}$"));
 static UUID: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$")
 });
 static URL: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:https?|ftp)://[^\s]{3,}$"));
 static POSTCODE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:[ABCEGHJ-NPRSTVXYabceghj-nprstvxy][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]|[A-Za-z]{1,2}[0-9][0-9A-Za-z]? [0-9][A-Za-z]{2}|[0-9]{5}-[0-9]{4})$")
+    re(
+        r"^(?:[ABCEGHJ-NPRSTVXYabceghj-nprstvxy][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]|[A-Za-z]{1,2}[0-9][0-9A-Za-z]? [0-9][A-Za-z]{2}|[0-9]{5}-[0-9]{4})$",
+    )
 });
 
 static NAME_ID: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)(?:^|[^a-z])(?:e[-_ ]?mail|phone|mobile|tel|fax|ssn|sin|nino|passport|licen[cs]e|mrn|nhs|phn|health[-_ ]?card|account|iban|card[-_ ]?(?:no|num|number)|user[-_ ]?name|login|first[-_ ]?name|last[-_ ]?name|sur[-_ ]?name|full[-_ ]?name|given[-_ ]?name|family[-_ ]?name|maiden|address|street|ip[-_ ]?addr(?:ess)?|device[-_ ]?id|imei|mac[-_ ]?addr(?:ess)?|plate|vin|patient[-_ ]?id|customer[-_ ]?id|member[-_ ]?id|employee[-_ ]?id|user[-_ ]?id|person[-_ ]?id|guid|uuid)(?:$|[^a-z])").expect("static pattern")
 });
-static NAME_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:name|names|contact|owner|applicant)$").expect("static pattern"));
+static NAME_NAME: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:name|names|contact|owner|applicant)$").expect("static pattern")
+});
 static NAME_SENSITIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)(?:diagnos|disease|illness|medical|health|condition|medication|drug|hiv|pregnan|disab|salary|income|wage|earning|debt|credit[-_ ]?score|religio|ethnic|race|sexual|orientation|gender[-_ ]?identity|politic|union|criminal|convict|arrest|immigration|citizenship|genetic|biometric)").expect("static pattern")
 });
@@ -179,8 +185,10 @@ static NAME_DOB: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)(?:^|[^a-z])(?:dob|birth|born|birthday)").expect("static pattern")
 });
 static NAME_COORD: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)(?:^|[^a-z])(?:lat|latitude|lon|lng|long|longitude|coord\w*|geo\w*|x|y)(?:$|[^a-z])")
-        .expect("static pattern")
+    Regex::new(
+        r"(?i)(?:^|[^a-z])(?:lat|latitude|lon|lng|long|longitude|coord\w*|geo\w*|x|y)(?:$|[^a-z])",
+    )
+    .expect("static pattern")
 });
 
 fn luhn(digits: impl DoubleEndedIterator<Item = u8>) -> bool {
@@ -197,7 +205,7 @@ fn luhn(digits: impl DoubleEndedIterator<Item = u8>) -> bool {
         sum += d;
         n += 1;
     }
-    n > 0 && sum % 10 == 0
+    n > 0 && sum.is_multiple_of(10)
 }
 
 fn only_digits(v: &[u8]) -> Vec<u8> {
@@ -485,7 +493,10 @@ pub fn profile(col: &Column, rows: usize) -> ColumnProfile {
         singletons as f64 / n
     };
     if present >= 20 && singletons as f64 >= 0.9 * present as f64 {
-        add(FindingKind::NearUnique, Some(singletons as f64 / present as f64));
+        add(
+            FindingKind::NearUnique,
+            Some(singletons as f64 / present as f64),
+        );
     } else if present >= 20 && distinct as f64 >= 0.5 * present as f64 {
         add(FindingKind::HighCardinality, None);
     }
@@ -528,7 +539,7 @@ pub fn profile(col: &Column, rows: usize) -> ColumnProfile {
             }
         }
     }
-    findings.sort_by(|a, b| b.severity.cmp(&a.severity));
+    findings.sort_by_key(|f| std::cmp::Reverse(f.severity));
     let max_entropy = if rows > 1 { n.log2() } else { 1.0 };
     ColumnProfile {
         name: col.name.clone(),
@@ -617,7 +628,9 @@ mod tests {
 
     #[test]
     fn low_cardinality_column_is_clean() {
-        let vals: Vec<String> = (0..200).map(|i| ["a", "b", "c"][i % 3].to_string()).collect();
+        let vals: Vec<String> = (0..200)
+            .map(|i| ["a", "b", "c"][i % 3].to_string())
+            .collect();
         let (c, n) = col("group", &vals);
         let p = profile(&c, n);
         assert!(p.findings.is_empty(), "{:?}", p.findings);
@@ -627,13 +640,15 @@ mod tests {
 
     #[test]
     fn timestamps_coordinates_and_names() {
-        let ts: Vec<String> = (0..30).map(|i| format!("2024-05-01T10:00:{:02}", i)).collect();
+        let ts: Vec<String> = (0..30)
+            .map(|i| format!("2024-05-01T10:00:{i:02}"))
+            .collect();
         let (c, n) = col("created", &ts);
         assert!(profile(&c, n).has(FindingKind::TimestampToSecond));
-        let minute: Vec<String> = (0..30).map(|i| format!("2024-05-01T10:{:02}", i)).collect();
+        let minute: Vec<String> = (0..30).map(|i| format!("2024-05-01T10:{i:02}")).collect();
         let (c, n) = col("created", &minute);
         assert!(!profile(&c, n).has(FindingKind::TimestampToSecond));
-        let lat: Vec<String> = (0..30).map(|i| format!("49.28{:03}", i)).collect();
+        let lat: Vec<String> = (0..30).map(|i| format!("49.28{i:03}")).collect();
         let (c, n) = col("lat", &lat);
         assert!(profile(&c, n).has(FindingKind::PreciseCoordinates));
         let dob: Vec<String> = (0..30).map(|i| format!("19{:02}-01-01", 50 + i)).collect();

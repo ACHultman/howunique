@@ -171,9 +171,7 @@ impl Rule {
                 Some(Self::bin_label(*width, f64::from_bits(sym), false))
             }
             (Rule::Date { unit }, WideKind::Date) => Some(Self::date_label(*unit, unbias(sym))),
-            (Rule::Time { unit }, WideKind::DateTime) => {
-                Some(Self::time_label(*unit, unbias(sym)))
-            }
+            (Rule::Time { unit }, WideKind::DateTime) => Some(Self::time_label(*unit, unbias(sym))),
             _ => None,
         }
     }
@@ -183,7 +181,10 @@ impl Rule {
 enum Repr {
     Raw,
     /// Old dictionary code to new code, with the new dictionary.
-    Map { map: Vec<u32>, dict: Dictionary },
+    Map {
+        map: Vec<u32>,
+        dict: Dictionary,
+    },
     /// A wide column generalised row by row.
     Col(Column),
     Dropped,
@@ -271,7 +272,11 @@ fn nice_widths(base: f64, range: f64, one_two_five: bool) -> Vec<f64> {
     let mut exp = base.log10().floor() as i32;
     while 10f64.powi(exp) < range && out.len() < 64 {
         let p = 10f64.powi(exp);
-        let mults: &[f64] = if one_two_five { &[1.0, 2.0, 5.0] } else { &[1.0] };
+        let mults: &[f64] = if one_two_five {
+            &[1.0, 2.0, 5.0]
+        } else {
+            &[1.0]
+        };
         for &m in mults {
             let w = p * m;
             if w > base * 1.000_001 && w < range {
@@ -522,7 +527,9 @@ pub fn ladder(col: &Column, idx: usize, inf: &Inference, raw_distinct: u64, rows
     }
     if kept.len() > MAX_RUNGS {
         let n = kept.len();
-        let pick: Vec<usize> = (0..MAX_RUNGS).map(|i| i * (n - 1) / (MAX_RUNGS - 1)).collect();
+        let pick: Vec<usize> = (0..MAX_RUNGS)
+            .map(|i| i * (n - 1) / (MAX_RUNGS - 1))
+            .collect();
         kept = kept
             .into_iter()
             .enumerate()
@@ -613,7 +620,11 @@ mod tests {
             assert!(w[0].distinct > w[1].distinct);
         }
         // Width 10 over a range of 72: (10 - 1) / 72.
-        let ten = l.levels.iter().find(|x| x.rule == Rule::Bin { width: 10.0 }).unwrap();
+        let ten = l
+            .levels
+            .iter()
+            .find(|x| x.rule == Rule::Bin { width: 10.0 })
+            .unwrap();
         assert!((ten.ncp - 9.0 / 72.0).abs() < 1e-12);
         let c = ten.column(&col).unwrap();
         assert_eq!(c.len(), 900);
@@ -636,10 +647,7 @@ mod tests {
             if let (Some(ca), Some(cb)) = (a.column(&dict), b.column(&wide)) {
                 for i in 0..500 {
                     for j in (0..500).step_by(37) {
-                        assert_eq!(
-                            ca.symbol(i) == ca.symbol(j),
-                            cb.symbol(i) == cb.symbol(j)
-                        );
+                        assert_eq!(ca.symbol(i) == ca.symbol(j), cb.symbol(i) == cb.symbol(j));
                     }
                 }
             }
@@ -653,8 +661,14 @@ mod tests {
             .collect();
         let col = column("postcode", &vals, 10_000);
         let l = ladder_of(&col, 600);
-        assert!(l.levels.iter().any(|x| matches!(x.rule, Rule::Prefix { .. })));
-        let three = l.levels.iter().find(|x| x.rule == Rule::Prefix { chars: 3 });
+        assert!(l
+            .levels
+            .iter()
+            .any(|x| matches!(x.rule, Rule::Prefix { .. })));
+        let three = l
+            .levels
+            .iter()
+            .find(|x| x.rule == Rule::Prefix { chars: 3 });
         if let Some(lv) = three {
             assert_eq!(lv.render(&col, ColType::Text, b"V1B 3A2").unwrap(), "V1B*");
         }
@@ -671,23 +685,53 @@ mod tests {
         assert_eq!(merge.distinct, 2);
         // 40 rows each stand for 40 of 41 values: 40 * 39/40 / 540.
         assert!((merge.ncp - 40.0 * (39.0 / 40.0) / 540.0).abs() < 1e-12);
-        assert_eq!(merge.render(&col, ColType::Text, b"rare-category-3").unwrap(), "Other");
-        assert_eq!(merge.render(&col, ColType::Text, b"common").unwrap(), "common");
+        assert_eq!(
+            merge
+                .render(&col, ColType::Text, b"rare-category-3")
+                .unwrap(),
+            "Other"
+        );
+        assert_eq!(
+            merge.render(&col, ColType::Text, b"common").unwrap(),
+            "common"
+        );
     }
 
     #[test]
     fn timestamps() {
         let vals: Vec<String> = (0..2000)
-            .map(|i| format!("2024-01-{:02}T{:02}:{:02}:{:02}", 1 + i % 28, i % 24, i % 60, i * 7 % 60))
+            .map(|i| {
+                format!(
+                    "2024-01-{:02}T{:02}:{:02}:{:02}",
+                    1 + i % 28,
+                    i % 24,
+                    i % 60,
+                    i * 7 % 60
+                )
+            })
             .collect();
         let col = column("ts", &vals, 100_000);
         let l = ladder_of(&col, 2000);
         let units: Vec<_> = l.levels.iter().map(|x| x.rule.clone()).collect();
-        assert!(units.contains(&Rule::Time { unit: TimeUnit::Hour }));
-        assert!(units.contains(&Rule::Time { unit: TimeUnit::Day }));
-        let hour = l.levels.iter().find(|x| x.rule == Rule::Time { unit: TimeUnit::Hour }).unwrap();
+        assert!(units.contains(&Rule::Time {
+            unit: TimeUnit::Hour
+        }));
+        assert!(units.contains(&Rule::Time {
+            unit: TimeUnit::Day
+        }));
+        let hour = l
+            .levels
+            .iter()
+            .find(|x| {
+                x.rule
+                    == Rule::Time {
+                        unit: TimeUnit::Hour,
+                    }
+            })
+            .unwrap();
         assert_eq!(
-            hour.render(&col, ColType::DateTime, b"2024-01-05T13:22:10").unwrap(),
+            hour.render(&col, ColType::DateTime, b"2024-01-05T13:22:10")
+                .unwrap(),
             "2024-01-05T13"
         );
     }

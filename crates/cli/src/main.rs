@@ -79,7 +79,11 @@ impl InputArgs {
             None => None,
             Some("tab" | "\\t" | "\t") => Some(b'\t'),
             Some(s) if s.len() == 1 => Some(s.as_bytes()[0]),
-            Some(s) => return Err(format!("delimiter must be one character or \"tab\", got {s:?}")),
+            Some(s) => {
+                return Err(format!(
+                    "delimiter must be one character or \"tab\", got {s:?}"
+                ))
+            }
         };
         let mut build = BuildOptions {
             dict_cap: self.dict_cap.max(1),
@@ -195,8 +199,13 @@ impl PolicyArgs {
                     .split_once(':')
                     .ok_or("--max-below takes K:SHARE, for example 5:0.01")?;
                 Some((
-                    k.trim().parse().map_err(|_| "--max-below: K must be a whole number")?,
-                    share.trim().parse().map_err(|_| "--max-below: SHARE must be a number")?,
+                    k.trim()
+                        .parse()
+                        .map_err(|_| "--max-below: K must be a whole number")?,
+                    share
+                        .trim()
+                        .parse()
+                        .map_err(|_| "--max-below: SHARE must be a number")?,
                 ))
             }
         };
@@ -253,7 +262,7 @@ struct LinkArgs {
     /// The auxiliary file an attacker might hold
     #[arg(long, value_name = "FILE")]
     aux: String,
-    /// Columns to join on: name, or name=name_in_aux (comma separated)
+    /// Columns to join on: name, or `name=name_in_aux` (comma separated)
     #[arg(long, value_delimiter = ',', required = true, value_name = "COLS")]
     on: Vec<String>,
     #[arg(long, value_enum, default_value = "text")]
@@ -295,7 +304,13 @@ struct ReleaseArgs {
     /// Row-level data (with --by) or a table of counts (with --count)
     file: String,
     /// Count rows grouped by these columns
-    #[arg(long, value_delimiter = ',', value_name = "COLS", conflicts_with = "count", required_unless_present = "count")]
+    #[arg(
+        long,
+        value_delimiter = ',',
+        value_name = "COLS",
+        conflicts_with = "count",
+        required_unless_present = "count"
+    )]
     by: Option<Vec<String>>,
     /// Column identifying the contributor of each row, for contribution bounding
     #[arg(long, value_name = "COL", requires = "by")]
@@ -468,7 +483,10 @@ fn run_fix(a: &FixArgs) -> Result<Outcome, String> {
         return Err("no quasi-identifier columns to work on".into());
     }
     let drop = resolve(&table, &a.drop)?;
-    let profiles: Vec<_> = qi.iter().map(|&c| profile(&table.columns[c], table.rows)).collect();
+    let profiles: Vec<_> = qi
+        .iter()
+        .map(|&c| profile(&table.columns[c], table.rows))
+        .collect();
     let ladders: Vec<Ladder> = qi
         .iter()
         .zip(&profiles)
@@ -500,11 +518,13 @@ fn run_fix(a: &FixArgs) -> Result<Outcome, String> {
             .map(|c| {
                 drop.contains(&c)
                     || action[c].is_some_and(|i| {
-                        ladders[i].levels[plan.node[i]].rule == howunique_core::generalise::Rule::Drop
+                        ladders[i].levels[plan.node[i]].rule
+                            == howunique_core::generalise::Rule::Drop
                     })
             })
             .collect();
-        let file = std::fs::File::create(out).map_err(|e| format!("cannot create {}: {e}", out.display()))?;
+        let file = std::fs::File::create(out)
+            .map_err(|e| format!("cannot create {}: {e}", out.display()))?;
         let mut w = csv::Writer::from_writer(BufWriter::new(file));
         let nulls = &in_opts.csv.build.null_tokens;
         let mut written = 0u64;
@@ -529,7 +549,9 @@ fn run_fix(a: &FixArgs) -> Result<Outcome, String> {
                         let cell: &[u8] = cells.get(c).map_or(&[], Vec::as_slice);
                         let trimmed = cell.trim_ascii();
                         let out_cell = match action[c] {
-                            Some(i) if !trimmed.is_empty() && !nulls.iter().any(|t| t == trimmed) => {
+                            Some(i)
+                                if !trimmed.is_empty() && !nulls.iter().any(|t| t == trimmed) =>
+                            {
                                 ladders[i].levels[plan.node[i]]
                                     .render(&table.columns[c], profiles[i].ty, trimmed)
                                     .map_or_else(|| cell.to_vec(), String::into_bytes)
@@ -541,7 +563,8 @@ fn run_fix(a: &FixArgs) -> Result<Outcome, String> {
                     written += 1;
                 }
             }
-            w.write_record(&rec).map_err(|e| format!("write error: {e}"))
+            w.write_record(&rec)
+                .map_err(|e| format!("write error: {e}"))
         })?;
         w.flush().map_err(|e| format!("write error: {e}"))?;
         wrote = Some((out.clone(), written));
@@ -608,7 +631,13 @@ fn run_cells(a: &CellsArgs) -> Result<Outcome, String> {
             let other_count = other
                 .column_index(name)
                 .ok_or_else(|| format!("no column named {name:?} in {path}"))?;
-            Some(check_differencing(&table, count, &other, other_count, a.threshold.max(1))?)
+            Some(check_differencing(
+                &table,
+                count,
+                &other,
+                other_count,
+                a.threshold.max(1),
+            )?)
         }
     };
     #[derive(serde::Serialize)]
@@ -626,7 +655,9 @@ fn run_cells(a: &CellsArgs) -> Result<Outcome, String> {
     let bad = rep.small_cells > 0
         || rep.recoverable_small > 0
         || rep.small_complements > 0
-        || diff.as_ref().is_some_and(|d| d.small_differences > 0 || d.small_unmatched > 0);
+        || diff
+            .as_ref()
+            .is_some_and(|d| d.small_differences > 0 || d.small_unmatched > 0);
     Ok(if a.strict && bad {
         Outcome::PolicyViolated
     } else {
@@ -637,8 +668,8 @@ fn run_cells(a: &CellsArgs) -> Result<Outcome, String> {
 fn load_ledger(path: &std::path::Path, budget: Option<&str>) -> Result<Ledger, String> {
     match std::fs::read_to_string(path) {
         Ok(text) => {
-            let ledger: Ledger =
-                serde_json::from_str(&text).map_err(|e| format!("{} is not a ledger: {e}", path.display()))?;
+            let ledger: Ledger = serde_json::from_str(&text)
+                .map_err(|e| format!("{} is not a ledger: {e}", path.display()))?;
             if let Some(b) = budget {
                 let given = Rational::parse(b).map_err(|e| e.to_string())?;
                 if given != ledger.budget().map_err(|e| e.to_string())? {
@@ -660,7 +691,8 @@ fn load_ledger(path: &std::path::Path, budget: Option<&str>) -> Result<Ledger, S
 
 fn save_ledger(path: &std::path::Path, ledger: &Ledger) -> Result<(), String> {
     let tmp = path.with_extension("tmp");
-    std::fs::write(&tmp, json(ledger)?).map_err(|e| format!("cannot write {}: {e}", tmp.display()))?;
+    std::fs::write(&tmp, json(ledger)?)
+        .map_err(|e| format!("cannot write {}: {e}", tmp.display()))?;
     std::fs::rename(&tmp, path).map_err(|e| format!("cannot write {}: {e}", path.display()))
 }
 
@@ -696,7 +728,10 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
             assumptions.push("The table lists every cell that could exist, zeros included, and that list was fixed without looking at the data.".into());
         }
         Histogram {
-            dimensions: dims.iter().map(|&d| table.columns[d].name.clone()).collect(),
+            dimensions: dims
+                .iter()
+                .map(|&d| table.columns[d].name.clone())
+                .collect(),
             keys: (0..table.rows)
                 .map(|i| {
                     dims.iter()
@@ -711,7 +746,11 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
     } else {
         let by = resolve(&table, a.by.as_ref().ok_or("pass --by or --count")?)?;
         let user = match &a.user {
-            Some(u) => Some(table.column_index(u).ok_or_else(|| format!("no column named {u:?}"))?),
+            Some(u) => Some(
+                table
+                    .column_index(u)
+                    .ok_or_else(|| format!("no column named {u:?}"))?,
+            ),
             None => None,
         };
         if user.is_none() {
@@ -766,18 +805,22 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
     let mut rng = OsEntropy::default();
     let released = release_histogram(&hist, &spec, &mut rng).map_err(|e| e.to_string())?;
     let sink: Box<dyn Write> = match &a.output {
-        Some(p) => Box::new(std::fs::File::create(p).map_err(|e| format!("cannot create {}: {e}", p.display()))?),
+        Some(p) => Box::new(
+            std::fs::File::create(p).map_err(|e| format!("cannot create {}: {e}", p.display()))?,
+        ),
         None => Box::new(io::stdout().lock()),
     };
     let mut w = csv::Writer::from_writer(BufWriter::new(sink));
     let mut header = hist.dimensions.clone();
     header.push("count".into());
-    w.write_record(&header).map_err(|e| format!("write error: {e}"))?;
+    w.write_record(&header)
+        .map_err(|e| format!("write error: {e}"))?;
     for (key, noisy) in hist.keys.iter().zip(&released.noisy) {
         if let Some(v) = noisy {
             let mut rec = key.clone();
             rec.push(v.to_string());
-            w.write_record(&rec).map_err(|e| format!("write error: {e}"))?;
+            w.write_record(&rec)
+                .map_err(|e| format!("write error: {e}"))?;
         }
     }
     w.flush().map_err(|e| format!("write error: {e}"))?;
@@ -786,7 +829,10 @@ fn run_release(a: &ReleaseArgs) -> Result<Outcome, String> {
     let guarantee = if delta == 0.0 {
         format!("epsilon = {} differential privacy", released.epsilon)
     } else {
-        format!("(epsilon = {}, delta = {delta:e}) differential privacy", released.epsilon)
+        format!(
+            "(epsilon = {}, delta = {delta:e}) differential privacy",
+            released.epsilon
+        )
     };
     let _ = writeln!(
         e,

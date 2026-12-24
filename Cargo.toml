@@ -31,6 +31,16 @@ similar_names = "allow"
 many_single_char_names = "allow"
 float_cmp = "allow"
 struct_excessive_bools = "allow"
+# Style lints I disagree with here. `!(a < b)` is written that way on purpose:
+# it is true for NaN, which `a >= b` is not.
+neg_cmp_op_on_partial_ord = "allow"
+match_same_arms = "allow"
+items_after_statements = "allow"
+needless_range_loop = "allow"
+option_option = "allow"
+format_push_string = "allow"
+naive_bytecount = "allow"
+return_self_not_must_use = "allow"
 
 [profile.release]
 opt-level = 3
