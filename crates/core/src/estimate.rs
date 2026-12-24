@@ -309,7 +309,7 @@ pub fn skinner_elliot(fof: &[(u32, u64)], pi: f64) -> Option<f64> {
     };
     let (n1, n2) = (c(1), c(2));
     let denom = pi * n1 + 2.0 * (1.0 - pi) * n2;
-    (denom > 0.0).then(|| pi * n1 / denom)
+    (denom > 0.0).then_some(pi * n1 / denom)
 }
 
 /// Variance estimator for [`skinner_elliot`]:

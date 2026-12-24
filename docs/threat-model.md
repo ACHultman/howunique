@@ -89,7 +89,7 @@ The page is one HTML file. Its policy is:
 
 ```
 default-src 'none'; script-src 'sha256-…' 'wasm-unsafe-eval'; style-src 'sha256-…';
-img-src data:; base-uri 'none'; form-action 'none'; webrtc 'block'
+img-src data:; base-uri 'none'; form-action 'none'
 ```
 
 There is no `connect-src`, and no source expression that names a URL or `'self'`. The browser will run the one
@@ -104,6 +104,9 @@ Limits of that argument, stated plainly:
 - A Content Security Policy does not stop **navigation**: script on the page could send the tab to another URL
   with data in the query string, or open a new window. The page's code does neither, and the test asserts the
   URL does not change. You would also see it happen.
+- **WebRTC** is not governed by this policy. CSP has a `webrtc` directive for it, but the Chromium I tested
+  does not recognise it, so I left it out. A page can open a peer connection to a STUN server without any
+  `connect-src`. The page's code does not use WebRTC, and the test would not see it if it did.
 - `<link rel="dns-prefetch">` has historically not been covered by CSP in every browser. The page does not use
   it. I have not tested DNS-level leaks.
 - The first load fetches the page from GitHub Pages. You are trusting that what was served is what is in the
