@@ -1,5 +1,7 @@
 # howunique
 
+[![CI](https://github.com/ACHultman/howunique/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/howunique/actions/workflows/ci.yml)
+
 How identifying is this dataset, before I share it?
 
 `howunique` reads a CSV or Parquet file and tells you what share of its rows are one of a kind, which columns
