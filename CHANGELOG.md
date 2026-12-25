@@ -3,6 +3,18 @@
 Notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-24
+
+No change to any number the tool reports. This release exists so the tag, the binaries and the demo are built
+from the same commit.
+
+### Fixed
+
+- The demo page's Content Security Policy no longer carries `webrtc 'block'`. The Chromium I tested does not
+  recognise the directive, so it protected nothing. The threat model now says that WebRTC is not governed by
+  the policy.
+- A closure in the Skinner and Elliot estimator that clippy 1.101 rejects. Same result.
+
 ## [0.1.0] - 2026-12-24
 
 First release.
@@ -25,4 +37,5 @@ First release.
 - CSV, TSV and Parquet input; CSV on stdin.
 - A WebAssembly build and a single-file browser demo.
 
+[0.1.1]: https://github.com/ACHultman/howunique/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ACHultman/howunique/releases/tag/v0.1.0

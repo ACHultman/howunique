@@ -1,5 +1,7 @@
 # howunique
 
+[![CI](https://github.com/ACHultman/howunique/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/howunique/actions/workflows/ci.yml)
+
 How identifying is this dataset, before I share it?
 
 `howunique` reads a CSV or Parquet file and tells you what share of its rows are one of a kind, which columns
@@ -16,7 +18,7 @@ That is the [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) census extr
 with the per-column table cut:
 
 ```text
-howunique 0.1.0  adult.csv  32,561 rows, 15 columns
+howunique 0.1.1  adult.csv  32,561 rows, 15 columns
 
   47.5% of rows are unique  (15,480 of 32,561)
   on 8 quasi-identifier columns: age, workclass, education, marital_status, occupation, race, sex, native_country
