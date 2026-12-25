@@ -11,8 +11,8 @@ from the same commit.
 ### Fixed
 
 - The demo page's Content Security Policy no longer carries `webrtc 'block'`. The Chromium I tested does not
-  recognise the directive and logged a console error for it. The threat model now says that WebRTC is not
-  governed by the policy.
+  recognise the directive, so it protected nothing. The threat model now says that WebRTC is not governed by
+  the policy.
 - A closure in the Skinner and Elliot estimator that clippy 1.101 rejects. Same result.
 
 ## [0.1.0] - 2026-12-24
